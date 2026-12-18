@@ -479,6 +479,64 @@ const CHAR_SRC = {
       "..aa!!kAAk!!k...",
       "...k!!!!!!!!k..."
     ]
+  },
+  // [최종보스] 위험이: 낭만숟가락과 닮은 연분홍 머리에 검은 여제(女帝) 예복 + 금관 + 붉은 눈빛
+  wihum: {
+    pants: 'K', shoe: 'r',
+    down: [
+      "..Y..Y..Y..Y....",
+      "..YYYYYRRYYYYY..",
+      "..KKKKKRRKKKKK..",
+      "..333333333333..",
+      ".33333333333333.",
+      ".3333SSSSSS3333.",
+      ".33pSRRSSRRSp33.",
+      ".33pSSSSSSSSp33.",
+      ".33pSSkkkkSSp33.",
+      ".333pkkkkkkp333.",
+      ".33kKKKKKKKKk33.",
+      ".33kKKRYYRKKk33.",
+      ".33kKKKRRKKKk33.",
+      ".3pkKKKKKKKKkp3.",
+      ".3pkRRKKKKKKkp3.",
+      "..pkRRRRRRRRkp.."
+    ],
+    up: [
+      "..Y..Y..Y..Y....",
+      "..YYYYYRRYYYYY..",
+      "..KKKKKRRKKKKK..",
+      "..333333333333..",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".33333333333333.",
+      ".3p3333333333p3.",
+      ".3pkKKKKKKKKkp3.",
+      "..pkRRRRRRRRkp.."
+    ],
+    right: [
+      "..Y..Y..Y..Y....",
+      "..YYYYYRRYYYYY..",
+      "..KKKKKRRKKKKK..",
+      "..333333333333..",
+      ".333333SSSSSS33.",
+      ".333SSSSSSSSS33.",
+      ".333SSSSSSRRSS3.",
+      ".333SSSSSSkkSS3.",
+      ".333KKKKKKKKK33.",
+      ".333kkkkkkkkk33.",
+      ".333kKKKKKKKK33.",
+      ".333kKKRYYRKK33.",
+      ".333kKKKRRKKK33.",
+      ".333kKKKKKKKK33.",
+      ".333kRRKKKKKK33.",
+      "..3pkRRRRRRRkp.."
+    ]
   }
 };
 
@@ -647,6 +705,24 @@ const PORTRAIT_SRC = {
     "..aa!!kAAk!!aa..",
     "..aa!!kaak!!aa..",
     "...k!!!!!!!!k..."
+  ],
+  wihum: [
+    "...Y..Y..Y..Y...",
+    "..YYYYYRRYYYYY..",
+    "..KKKKKRRKKKKK..",
+    "..333333333333..",
+    ".33333333333333.",
+    ".33333333333333.",
+    ".33KRRSSSSRRK33.",
+    ".33KRRSSSSRRK33.",
+    ".33SSSSSSSSSS33.",
+    ".33SSSkkkkkkS33.",
+    ".33kkKKKKKKkk33.",
+    ".3RRKKYYYYKKRR3.",
+    ".RRKKKKRRKKKKRR.",
+    ".RRKKKKRRKKKKRR.",
+    ".kKKKKKKKKKKKKk.",
+    "..kKRRRRRRRRKk.."
   ]
 };
 const PORTRAIT = {};
@@ -835,6 +911,24 @@ const ICON_SRC = {
     "...WWWWWWWWWW...",
     "....WWWWWWWW....",
     "................",
+    "................"
+  ],
+  i_boss: [
+    "................",
+    "...Y...YY...Y...",
+    "..YYY.YRRY.YYY..",
+    "..YYYYRRRRYYYY..",
+    "..YYYRYYYYRYYY..",
+    "..KKKKKKKKKKKK..",
+    "..KKRRKKKKRRKK..",
+    "..KKRRKKKKRRKK..",
+    "..KKKKKKKKKKKK..",
+    "...KKKKKKKKKK...",
+    "..RRKKKYYKKKRR..",
+    ".RRRRKKKKKKRRRR.",
+    ".RRRRRKKKKRRRRR.",
+    "..RRRRRRRRRRRR..",
+    "...RRRRRRRRRR...",
     "................"
   ]
 };
@@ -1155,6 +1249,127 @@ function buildFurniture() {
 const FURN = buildFurniture();
 
 /* ============================================================
+   히든 궁궐(금단의 궁궐 — 위험의 어전) 전용 도트
+   ============================================================ */
+function buildPalaceFurniture() {
+  const F = {};
+
+  // 스튜디오 토론실 벽의 수상한 흑요석 균열 18x28
+  F.crack = (() => {
+    const c = makeCanvas(18, 28), g = c.getContext('2d');
+    px(g, 3, 2, 12, 26, '#0b0714');
+    px(g, 2, 6, 14, 18, '#140a20');
+    px(g, 5, 0, 8, 28, '#1a0e28');
+    px(g, 7, 3, 4, 22, '#5a0f1c');
+    px(g, 8, 4, 2, 20, '#c9301f');
+    px(g, 8, 7, 3, 3, '#ff7a1e');
+    px(g, 7, 12, 4, 2, '#ffd447');
+    px(g, 8, 16, 2, 5, '#ff9a2e');
+    px(g, 6, 9, 2, 2, '#3a0a16'); px(g, 10, 14, 2, 3, '#3a0a16');
+    px(g, 4, 4, 1, 5, '#2a1438'); px(g, 13, 10, 1, 6, '#2a1438');
+    px(g, 5, 20, 1, 4, '#2a1438'); px(g, 12, 4, 1, 4, '#2a1438');
+    px(g, 3, 12, 1, 1, '#8a6a2a'); px(g, 14, 12, 1, 1, '#8a6a2a');
+    return c;
+  })();
+
+  // 궁궐 입구의 귀환 균열 22x26
+  F.exitcrack = (() => {
+    const c = makeCanvas(22, 26), g = c.getContext('2d');
+    px(g, 4, 1, 14, 25, '#0b0714');
+    px(g, 6, 0, 10, 26, '#1a0e28');
+    px(g, 9, 3, 4, 20, '#4a5ac9');
+    px(g, 10, 4, 2, 18, '#8a9aff');
+    px(g, 10, 8, 2, 4, '#e6ecff');
+    px(g, 9, 14, 4, 2, '#8a6fe0');
+    px(g, 5, 5, 1, 5, '#2a1438'); px(g, 16, 12, 1, 6, '#2a1438');
+    return c;
+  })();
+
+  // 옥좌 42x40
+  F.throne = (() => {
+    const c = makeCanvas(42, 40), g = c.getContext('2d');
+    px(g, 5, 2, 32, 30, '#0b0714');
+    px(g, 7, 4, 28, 26, '#1d1028');
+    px(g, 7, 4, 28, 2, '#3a2248');
+    px(g, 12, 0, 4, 4, '#d9a441'); px(g, 19, 0, 4, 4, '#ff6155'); px(g, 26, 0, 4, 4, '#d9a441');
+    px(g, 14, 8, 14, 16, '#7a1426');
+    px(g, 16, 10, 10, 12, '#96182e');
+    px(g, 19, 11, 4, 10, '#ffd447');
+    px(g, 17, 14, 8, 2, '#ffd447');
+    px(g, 3, 20, 5, 16, '#120a1c'); px(g, 34, 20, 5, 16, '#120a1c');
+    px(g, 3, 20, 5, 2, '#d9a441'); px(g, 34, 20, 5, 2, '#d9a441');
+    px(g, 8, 25, 26, 8, '#0b0714');
+    px(g, 10, 26, 22, 5, '#7a1426');
+    px(g, 10, 26, 22, 1, '#c23048');
+    px(g, 4, 33, 34, 5, '#1d1028');
+    px(g, 4, 33, 34, 1, '#d9a441');
+    px(g, 6, 38, 30, 2, '#0b0714');
+    px(g, 20, 30, 2, 2, '#ff6155');
+    return c;
+  })();
+
+  // 흑요석 기둥 18x44
+  F.pillar = (() => {
+    const c = makeCanvas(18, 44), g = c.getContext('2d');
+    px(g, 3, 0, 12, 4, '#0b0714');
+    px(g, 4, 1, 10, 2, '#d9a441');
+    px(g, 4, 4, 10, 32, '#1a1026');
+    px(g, 6, 4, 2, 32, '#2c1c40');
+    px(g, 12, 4, 2, 32, '#0e0818');
+    px(g, 5, 12, 8, 2, '#8a6a2a'); px(g, 5, 22, 8, 2, '#8a6a2a');
+    px(g, 8, 16, 2, 4, '#ff6155'); px(g, 8, 26, 2, 3, '#c9301f');
+    px(g, 2, 36, 14, 3, '#0b0714'); px(g, 2, 36, 14, 1, '#d9a441');
+    px(g, 1, 39, 16, 5, '#120a1c'); px(g, 1, 43, 16, 1, '#08040e');
+    px(g, 7, 6, 1, 4, '#3a2254'); px(g, 10, 28, 1, 6, '#3a2254');
+    return c;
+  })();
+
+  // 화로 14x20 (불꽃은 렌더링 시 애니메이션)
+  F.brazier = (() => {
+    const c = makeCanvas(14, 20), g = c.getContext('2d');
+    px(g, 6, 10, 2, 9, '#241a30');
+    px(g, 3, 17, 8, 2, '#140c1c');
+    px(g, 2, 5, 10, 5, '#0b0714');
+    px(g, 3, 6, 8, 3, '#2c1c40');
+    px(g, 4, 5, 6, 1, '#d9a441');
+    px(g, 3, 4, 2, 1, '#d9a441'); px(g, 9, 4, 2, 1, '#d9a441');
+    px(g, 5, 8, 4, 1, '#c9301f');
+    return c;
+  })();
+
+  // 단서 석판 22x28
+  F.tablet = (() => {
+    const c = makeCanvas(22, 28), g = c.getContext('2d');
+    px(g, 2, 2, 18, 26, '#0b0714');
+    px(g, 3, 3, 16, 23, '#2a2238');
+    px(g, 4, 4, 14, 1, '#41355a');
+    px(g, 4, 25, 14, 2, '#1a1426');
+    px(g, 6, 7, 10, 1, '#ff6155'); px(g, 10, 7, 2, 5, '#ff6155');
+    px(g, 6, 13, 10, 1, '#c9301f'); px(g, 7, 15, 2, 4, '#c9301f'); px(g, 13, 15, 2, 4, '#c9301f');
+    px(g, 6, 21, 10, 1, '#8a6a2a');
+    px(g, 15, 5, 1, 4, '#0b0714'); px(g, 3, 20, 2, 1, '#0b0714');
+    return c;
+  })();
+
+  // 아바라 영수증 단상 18x22
+  F.receipt = (() => {
+    const c = makeCanvas(18, 22), g = c.getContext('2d');
+    px(g, 2, 15, 14, 7, '#0b0714');
+    px(g, 3, 16, 12, 4, '#2a2238');
+    px(g, 3, 16, 12, 1, '#d9a441');
+    px(g, 5, 3, 8, 12, '#f4ead2');
+    px(g, 6, 5, 6, 1, '#a08a6a'); px(g, 6, 7, 4, 1, '#a08a6a');
+    px(g, 6, 9, 6, 1, '#a08a6a'); px(g, 6, 11, 3, 1, '#a08a6a');
+    px(g, 5, 3, 8, 1, '#ffd447');
+    px(g, 9, 13, 1, 3, '#c9301f');
+    return c;
+  })();
+
+  return F;
+}
+const PFURN = buildPalaceFurniture();
+
+/* ============================================================
    맵 (36 x 22 타일)
    ============================================================ */
 function hash2(a, b) {
@@ -1295,6 +1510,117 @@ function buildMapCanvas() {
 }
 
 /* ============================================================
+   히든 맵: 금단의 궁궐 — 위험의 어전 (36 x 22 타일)
+   #:흑요석 벽  F:흑요석 바닥  D:옥좌 단상  C:붉은 카펫  L:용암 해자
+   ============================================================ */
+function buildPalaceMap() {
+  const grid = Array.from({ length: MAP_H }, () => Array(MAP_W).fill('#'));
+  for (let y = 1; y <= 20; y++) for (let x = 1; x <= 34; x++) grid[y][x] = 'F';
+  // 옥좌 단상
+  for (let y = 1; y <= 4; y++) for (let x = 12; x <= 23; x++) grid[y][x] = 'D';
+  // 중앙 붉은 카펫 (단상 앞 카펫 다리 포함)
+  for (let y = 5; y <= 20; y++) for (let x = 16; x <= 19; x++) grid[y][x] = 'C';
+  // 단상 앞을 가로지르는 용암 해자 (중앙 카펫 다리로만 통과)
+  for (let x = 2; x <= 15; x++) grid[5][x] = 'L';
+  for (let x = 20; x <= 33; x++) grid[5][x] = 'L';
+  // 중앙 회랑 양옆 용암 해자 (가운데 화면에서도 보이게)
+  for (let y = 6; y <= 20; y++) for (let x = 10; x <= 11; x++) grid[y][x] = 'L';
+  for (let y = 6; y <= 20; y++) for (let x = 24; x <= 25; x++) grid[y][x] = 'L';
+  // 해자 너머 단서 구역으로 가는 돌다리 (좌우 각각 2타일)
+  for (const y of [13, 14]) { grid[y][10] = 'F'; grid[y][11] = 'F'; grid[y][24] = 'F'; grid[y][25] = 'F'; }
+  // 바깥쪽 작은 용암 도랑 장식
+  for (let y = 8; y <= 16; y++) { grid[y][3] = 'L'; grid[y][4] = 'L'; grid[y][31] = 'L'; grid[y][32] = 'L'; }
+  return grid;
+}
+const PALACE_GRID = buildPalaceMap();
+const PALACE_SOLID_TILES = new Set(['#', 'L']);
+
+function tilePalaceWall(g, x, y, tx, ty) {
+  px(g, x, y, 16, 16, '#140a1c');
+  for (let r = 0; r < 4; r++) {
+    const by = y + r * 4;
+    px(g, x, by, 16, 1, '#0a0512');
+    const off = (r % 2) ? 0 : 4;
+    for (let bx = -8; bx < 16; bx += 8) {
+      const bx0 = bx + off;
+      const x0 = Math.max(x, x + bx0 + 1), x1 = Math.min(x + 16, x + bx0 + 8);
+      if (x1 > x0) {
+        const h = hash2(tx * 31 + bx0 + 16, ty * 17 + r);
+        px(g, x0, by + 1, x1 - x0, 3, h % 4 === 0 ? '#2a1638' : (h % 4 === 1 ? '#241230' : '#1e0f2a'));
+      }
+    }
+  }
+  const hh = hash2(tx, ty);
+  if (hh % 7 === 0) { px(g, x + 5, y + 6, 1, 4, '#6d1f3c'); px(g, x + 4, y + 7, 3, 1, '#8a2a4c'); }
+  if (hh % 19 === 0) { px(g, x + 7, y + 5, 2, 6, '#7a5a1e'); px(g, x + 5, y + 7, 6, 1, '#c79b3a'); }
+  px(g, x, y, 16, 1, '#08040e');
+  px(g, x + 15, y, 1, 16, '#08040e');
+}
+function tilePalaceFloor(g, x, y, tx, ty) {
+  px(g, x, y, 16, 16, '#181022');
+  px(g, x, y, 16, 1, '#231634'); px(g, x, y, 1, 16, '#231634');
+  px(g, x + 15, y, 1, 16, '#0e0818'); px(g, x, y + 15, 16, 1, '#0e0818');
+  const h = hash2(tx, ty);
+  if ((tx + ty) % 2 === 0) {
+    px(g, x + 4, y + 4, 8, 8, '#1e1430');
+    px(g, x + 5, y + 5, 6, 6, '#1a1128');
+  }
+  if (h % 7 === 0) px(g, x + 7, y + 7, 2, 2, '#3a2254');
+  if (h % 13 === 0) px(g, x + 3 + (h % 8), y + 3 + ((h >> 3) % 8), 1, 1, '#8a2a4c');
+  px(g, x + 2, y + 2, 1, 1, '#2a1c40');
+}
+function tilePalaceCarpet(g, x, y, tx, ty) {
+  px(g, x, y, 16, 16, '#6d1226');
+  px(g, x, y, 16, 1, 'rgba(0,0,0,0.18)');
+  px(g, x + 7, y + 7, 2, 2, '#8f1d34');
+  if ((tx + ty) % 2 === 0) px(g, x + 3, y + 3, 2, 2, '#5a0e20');
+  const G = PALACE_GRID;
+  const gold = '#d9a441', gold2 = '#8a5f1f';
+  if (G[ty]?.[tx - 1] !== 'C') { px(g, x, y, 3, 16, gold); px(g, x + 3, y, 1, 16, gold2); }
+  if (G[ty]?.[tx + 1] !== 'C') { px(g, x + 13, y, 3, 16, gold); px(g, x + 12, y, 1, 16, gold2); }
+  if (G[ty - 1]?.[tx] !== 'C') { px(g, x, y, 16, 3, gold); px(g, x, y + 3, 16, 1, gold2); }
+  if (G[ty + 1]?.[tx] !== 'C') { px(g, x, y + 13, 16, 3, gold); px(g, x, y + 12, 16, 1, gold2); }
+  if ((ty % 2 === 0) && (tx === 17 || tx === 18)) {
+    px(g, x + 5, y + 6, 6, 4, gold); px(g, x + 7, y + 5, 2, 6, gold);
+    px(g, x + 6, y + 7, 4, 2, '#8a1a2f');
+  }
+}
+function tilePalaceDais(g, x, y, tx, ty) {
+  px(g, x, y, 16, 16, '#241330');
+  px(g, x, y, 16, 1, '#3a1f4c'); px(g, x, y + 15, 16, 1, '#120a1c');
+  const G = PALACE_GRID;
+  if (G[ty - 1]?.[tx] !== 'D') { px(g, x, y, 16, 2, '#d9a441'); px(g, x, y + 2, 16, 1, '#6d1f3c'); }
+  if (G[ty + 1]?.[tx] !== 'D') { px(g, x, y + 14, 16, 2, '#d9a441'); px(g, x, y + 13, 16, 1, '#3a1f4c'); }
+  if (G[ty]?.[tx - 1] !== 'D') { px(g, x, y, 2, 16, '#d9a441'); }
+  if (G[ty]?.[tx + 1] !== 'D') { px(g, x + 14, y, 2, 16, '#d9a441'); }
+  if ((tx + ty) % 2 === 0) px(g, x + 6, y + 6, 4, 4, '#2e1840');
+}
+function tilePalaceLava(g, x, y, tx, ty) {
+  px(g, x, y, 16, 16, '#c9350c');
+  const h = hash2(tx, ty);
+  px(g, x, y, 16, 4, '#f26a12'); px(g, x, y + 11, 16, 5, '#ff8a1e');
+  if (h % 3 === 0) px(g, x + 2 + (h % 7), y + 3, 6, 3, '#5a1408');
+  if (h % 5 === 0) px(g, x + 8, y + 9, 5, 2, '#7a1c0a');
+  px(g, x + 3, y + 6, 8, 2, '#ffd447');
+  px(g, x + 1 + (h % 5), y + 12, 5, 1, '#fff0a8');
+}
+
+let palaceMapCanvas = null;
+function buildPalaceMapCanvas() {
+  palaceMapCanvas = makeCanvas(MAP_PX_W, MAP_PX_H);
+  const g = palaceMapCanvas.getContext('2d');
+  for (let ty = 0; ty < MAP_H; ty++) for (let tx = 0; tx < MAP_W; tx++) {
+    const ch = PALACE_GRID[ty][tx];
+    const x = tx * TILE, y = ty * TILE;
+    if (ch === '#') tilePalaceWall(g, x, y, tx, ty);
+    else if (ch === 'F') tilePalaceFloor(g, x, y, tx, ty);
+    else if (ch === 'D') tilePalaceDais(g, x, y, tx, ty);
+    else if (ch === 'C') tilePalaceCarpet(g, x, y, tx, ty);
+    else if (ch === 'L') tilePalaceLava(g, x, y, tx, ty);
+  }
+}
+
+/* ============================================================
    콘텐츠 데이터 (나무위키 고증 기반)
    ============================================================ */
 const MEMBER_ORDER = ['ugo', 'hayate', 'spoon', 'palchil', 'hayan'];
@@ -1353,7 +1679,8 @@ const MEMBERS = {
     tagline: '토론실 · 쫀심토론 최다 우승',
     again: [
       [{ who: 'spoon', text: '나중에 내 방송에도 놀러 와~ 에구. 안 오면 서운해?' }],
-      [{ who: 'spoon', text: '가끔은 떼쓰고 싶은 날도 있는 거야. 그때는 우고를 찾아가면 돼.' }]
+      [{ who: 'spoon', text: '가끔은 떼쓰고 싶은 날도 있는 거야. 그때는 우고를 찾아가면 돼.' }],
+      [{ who: 'spoon', text: '…그런데 여기 벽에 가끔 붉은 균열 같은 게 보이지? 절대 조사하지 마~ 그냥 아바라나 마셔.' }]
     ],
     script: [
       { who: 'spoon', text: '어어~ 에구 왔네? 여기 토론 테이블, 나랑 제일 친한 곳이지.' },
@@ -1475,6 +1802,15 @@ const ITEMS = {
 };
 const GIFT_IDS = ['m_ugo', 'm_hayate', 'm_spoon', 'm_palchil', 'm_hayan'];
 const MEMORY_IDS = ['o_mic', 'o_debate', 'o_photo', 'o_pc', 'o_monitor'];
+// 히든 기록(EX)은 일반 10종 카운트(10/10)에 포함하지 않고 별도 칸으로 표시한다.
+const EX_ITEMS = {
+  ex_wihum: {
+    kind: '히든 기록', name: 'EX. 잊혀진 최종보스 · 위험이', icon: 'i_boss',
+    hint: '토론실 벽의 수상한 흑요석 균열… 뜨거운 용암 냄새가 새어 나온다.',
+    desc: '금단의 궁궐 어전에서 마주한 전 멤버. 매운맛 입담, 애니재판 3전 3승, 그리고 아바라의 진실. …낭만숟가락과는 ‘절대’ 다른 사람이라고 한다.'
+  }
+};
+function getItemDef(id) { return ITEMS[id] || EX_ITEMS[id] || null; }
 
 const OBJECT_DATA = {
   mic: {
@@ -1556,6 +1892,115 @@ const INTRO_SCRIPT = [
 ];
 
 /* ============================================================
+   히든 이스터에그: 금단의 궁궐 — 위험의 어전
+   ============================================================ */
+const CRACK_SCRIPT = [
+  { who: 'narr', text: '흑요석 벽에 난 붉은 균열. 뜨거운 용암 냄새와 매운맛 기운이 새어 나온다…' },
+  { who: 'narr', text: '금기된 궁궐로 들어가시겠습니까?', choice: [
+    { label: '들어간다 — 금단의 궁궐로', then: [
+      { do: switchToPalace },
+      { who: 'narr', text: '눈을 감았다 뜨니, 발밑의 흑요석이 붉게 빛난다. 공기가 뜨겁다… 여기가 금단의 궁궐, 위험의 어전이다.' },
+      { who: 'narr', text: '가운데 붉은 카펫을 따라 옥좌로 걸어가 보자. 양옆의 용암 해자와 촛불이 길을 비춘다.' }
+    ]},
+    { label: '아직 안 된다 — 돌아간다', then: [
+      { who: 'narr', text: '…아직 준비가 안 됐다면 돌아가자. 균열은 여기 그대로 남아 있다.' }
+    ]}
+  ]}
+];
+
+const PALACE_TABLETS = {
+  tomb: {
+    id: 'ptomb', name: '마크 세계의 무덤 석판',
+    script: [
+      { who: 'narr', text: '금단의 궁궐 입구에 세워진 작은 석판. ‘여기, 마인크래프트 세계에서 용암에 빠져 잠든 위험이가 잠들어 있다. 아이스 바닐라 라떼 한 잔을 바치다.’' },
+      { who: 'narr', text: '_ 트렌드 서바이벌에서 ‘아바라’의 뜻을 맞히지 못해 꼴찌를 한 위험이는 그날 용암 속으로 사라졌다. 멤버들은 마크 세계에 무덤을 만들고 장례식을 치러 주었다.' },
+      { who: 'wihum', text: '…그 장례식, 나는 아직도 기억한다. 다들 눈물을 흘리더군. 특히 그 분홍 머리가 제일 많이 울었지.' }
+    ],
+    again: '마크 세계의 무덤 석판. ‘아이스 바닐라 라떼 한 잔을 바치다.’'
+  },
+  receipt: {
+    id: 'preceipt', name: '아바라 영수증 단상',
+    script: [
+      { who: 'narr', text: '작은 단상 위에 바람에 흔들리는 영수증 한 장이 놓여 있다.' },
+      { who: 'narr', text: '_ 영수증: ‘아이스 바닐라 라떼 ×1 … 주문 실패 — 이름을 몰라 그냥 아바라라고 불렀음.’' },
+      { who: 'narr', text: '_ 영수증 뒷면에 누군가 적어 둔 글씨: 「아바라 한 잔 하겠습니다」. …처음에 그 분홍 머리가 했던 리액션과 똑같다.' }
+    ],
+    again: '아바라 영수증 단상. ‘주문 실패 — 이름을 몰라 그냥 아바라라고 불렀음.’'
+  }
+};
+
+function buildBossScript() {
+  const victoryBeats = [
+    { do: () => { setBossHp(0); bossRound = 4; state.flags.bossDefeated = true; Sound.bossDefeat(); showToast('👑 최종보스 격파! 금기의 어전이 조용해졌다.'); } },
+    { who: 'wihum', text: '…큭. 큭큭큭… 좋다, 인정하지. 오늘은 내 완패다, 에구.' },
+    { who: 'wihum', text: '하지만 기억해라. 금기된 진실은… 어둠 속에 계속 남아 있을 테니. 아바라 한 잔 마시고 잊어라…' },
+    { give: 'ex_wihum' },
+    { do: returnFromPalace },
+    { who: 'narr', text: '흑요석 균열이 잠기고, 스튜디오의 토론실로 돌아왔다. …벽에는 아무 일 없었다는 듯 붉은 균열만 남아 있다.' }
+  ];
+  const q1 = { who: 'wihum', text: '어둠 속의 꼬마 에구여… 내 목숨을 앗아간 금기의 단어 ‘아바라’의 뜻을 아는가?', choice: [] };
+  const q2 = { who: 'wihum', text: '애니재판에서 내가 단 한 번도 지지 않았던 승소율은?', choice: [] };
+  const q3 = { who: 'wihum', text: '마지막으로 묻겠다… 나와 그 분홍 머리(낭만숟가락)는 같은 사람인가?', choice: [] };
+
+  q1.choice = [
+    { label: '아이스 바닐라 라떼', then: [
+      { do: () => { bossRound = 2; setBossHp(66); Sound.bossHit(); } },
+      { who: 'wihum', text: '…정답. 큭… 아바라는 아이스 바닐라 라떼. …그 한 잔이 내 목숨을 앗아갈 줄은 몰랐지. 마인크래프트의 용암도 그리 뜨겁더군.' },
+      q2
+    ] },
+    { label: '아보카도 라떼', then: [
+      { do: bossWrongFeedback },
+      { who: 'wihum', text: '…아보카도? 어둠 속의 꼬마 에구여, 장난인가? 용암이 발밑에서 끓어오른다! 다시 묻겠다.' },
+      q1
+    ] },
+    { label: '아이스 바닐라 밀크티', then: [
+      { do: bossWrongFeedback },
+      { who: 'wihum', text: '…틀렸군. 발밑의 용암이 끓어오른다! 아바라는 아이스 바닐라 라떼다. 다시 묻겠다.' },
+      q1
+    ] }
+  ];
+  q2.choice = [
+    { label: '100% · 3전 3승', then: [
+      { do: () => { bossRound = 3; setBossHp(33); Sound.bossHit(); } },
+      { who: 'wihum', text: '…그렇다. 3전 3승, 승소율 100%. 나는 애니재판의 아이디어를 냈고, 판사 우고를 제외하면 유일한 무패 검사였다. …기억해 두거라.' },
+      q3
+    ] },
+    { label: '66% · 3전 2승', then: [
+      { do: bossWrongFeedback },
+      { who: 'wihum', text: '…틀렸다! 나는 단 한 번도 지지 않았다. 용암이 발등을 태운다! 다시 답해라.' },
+      q2
+    ] },
+    { label: '0% · 3전 3패', then: [
+      { do: bossWrongFeedback },
+      { who: 'wihum', text: '…감히! 애니재판의 무패 검사를 그렇게 아는가. 용암이 발밑에서 끓어오른다! 다시 답해라.' },
+      q2
+    ] }
+  ];
+  q3.choice = [
+    { label: '절대 다른 분입니다 (공식 입장)', then: [
+      { do: () => Sound.bossHit() },
+      { who: 'wihum', text: '…하. 공식 입장이라. 그렇지, 그렇고 말고. 낭숟은 나와 동일인물이 아니다… 공식적으로는 그렇게 해 두라고. 큭큭큭.' },
+      ...victoryBeats
+    ] },
+    { label: '혹시… 아부네 치에…?', then: [
+      { do: () => Sound.bossHit() },
+      { who: 'wihum', text: '…!? 그, 그 이름을 어디서…! 큭… 큭큭… 제법인데, 에구. 그 이름은 아무 데서나 꺼내는 게 아니다.' },
+      ...victoryBeats
+    ] },
+    { label: '초파리처럼 자연 발생…', then: [
+      { do: () => Sound.bossHit() },
+      { who: 'wihum', text: '…하! 장례식장에서 시체에서 초파리처럼 자연 발생? 그 드립을 여기서 듣게 될 줄이야. …큭큭큭, 좋아. 배짱은 인정하지.' },
+      ...victoryBeats
+    ] }
+  ];
+  return [
+    { who: 'wihum', text: '…어둠 속에서 잠들어 있던 내게 누가 금기의 문을 열었나 했더니, 꼬마 에구구나.' },
+    { who: 'wihum', text: '여기는 금단의 궁궐, 위험의 어전. 나를 부른 대가는… 네가 직접 치르게 될 것이다. 세 번의 물음, 답할 수 있겠나?' },
+    q1
+  ];
+}
+
+/* ============================================================
    엔티티 배치
    ============================================================ */
 const ENTITIES = [];
@@ -1610,6 +2055,64 @@ addMember('spoon', 352, 130);
 addMember('palchil', 64, 298);
 addMember('hayan', 288, 226);
 
+/* 히든 루트: 토론실(낭만숟가락 구역) 오른쪽 벽의 흑요석 균열 */
+ENTITIES.push({
+  id: 'crack', kind: 'crack', name: '수상한 흑요석 균열',
+  x: 568, y: 112, spr: PFURN.crack, promptLabel: '수상한 균열 조사',
+  ia: { x: 556, y: 100, iw: 16, ih: 24 }
+});
+
+/* ---- 히든 궁궐: 금단의 궁궐 — 위험의 어전 ---- */
+const PALACE_ENTITIES = [];
+function addPalaceDeco(id, x, y, spr, solid, extra = {}) {
+  const e = { id, kind: 'deco', x, y, spr, ...extra };
+  if (solid) e.solid = { x: x + solid.ox, y: y + solid.oy, w: solid.w, h: solid.h };
+  PALACE_ENTITIES.push(e); return e;
+}
+function addPalaceObject(tabletKey, x, y) {
+  const data = PALACE_TABLETS[tabletKey];
+  const e = {
+    id: 'p_' + data.id, kind: 'palaceObj', tabletKey, name: data.name,
+    x, y, spr: tabletKey === 'tomb' ? PFURN.tablet : PFURN.receipt,
+    promptLabel: data.name + ' 조사',
+    solid: { x: x - 8, y: y - 10, w: 16, h: 10 },
+    ia: { x, y: y - 8, iw: 20, ih: 18 }
+  };
+  PALACE_ENTITIES.push(e); return e;
+}
+function initPalaceEntities() {
+  // 옥좌 (단상 위)
+  addPalaceDeco('throne', 288, 98, PFURN.throne, { ox: -16, oy: -12, w: 32, h: 12 });
+  // 흑요석 기둥 (바깥쪽 복도 좌우 2쌍)
+  for (const y of [176, 272]) {
+    addPalaceDeco('pillarL' + y, 136, y, PFURN.pillar, { ox: -6, oy: -12, w: 12, h: 12 });
+    addPalaceDeco('pillarR' + y, 440, y, PFURN.pillar, { ox: -6, oy: -12, w: 12, h: 12 });
+  }
+  // 촛불 화로 (카펫 양옆)
+  for (const y of [152, 216, 280]) {
+    addPalaceDeco('brazierL' + y, 232, y, PFURN.brazier, { ox: -5, oy: -8, w: 10, h: 8 }, { flame: true });
+    addPalaceDeco('brazierR' + y, 344, y, PFURN.brazier, { ox: -5, oy: -8, w: 10, h: 8 }, { flame: true });
+  }
+  // 단서 석판 2곳
+  addPalaceObject('tomb', 104, 180);
+  addPalaceObject('receipt', 472, 180);
+  // 입구의 귀환 균열 (아래쪽 벽)
+  PALACE_ENTITIES.push({
+    id: 'p_exit', kind: 'exitcrack', name: '귀환의 흑요석 균열',
+    x: 288, y: 350, spr: PFURN.exitcrack, promptLabel: '스튜디오로 돌아가기',
+    ia: { x: 288, y: 341, iw: 20, ih: 8 }
+  });
+  // 최종보스 위험이 (옥좌 앞)
+  PALACE_ENTITIES.push({
+    id: 'boss_wihum', kind: 'boss', name: '위험이', dir: 'down',
+    x: 288, y: 116, spr: CHAR.wihum.frames.down[0],
+    promptLabel: '최종보스와 대결',
+    solid: { x: 288 - 6, y: 116 - 14, w: 12, h: 14 },
+    ia: { x: 288, y: 110, iw: 22, ih: 24 }
+  });
+}
+initPalaceEntities();
+
 /* ============================================================
    상태 · 저장
    ============================================================ */
@@ -1635,9 +2138,11 @@ function readSave() {
 }
 function writeSave() {
   try {
-    state.px = Math.round(player.x);
-    state.py = Math.round(player.y);
-    state.dir = player.dir;
+    if (world === 'studio') {
+      state.px = Math.round(player.x);
+      state.py = Math.round(player.y);
+      state.dir = player.dir;
+    }
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
   } catch (e) { /* 저장 불가 환경 무시 */ }
 }
@@ -1646,7 +2151,7 @@ function clearSave() {
 }
 function hasItem(id) { return !!state.items[id]; }
 function memberMetCount() { return MEMBER_ORDER.filter((id) => hasItem(MEMBERS[id].item)).length; }
-function itemCount() { return Object.keys(ITEMS).filter((id) => hasItem(id)).length; }
+function itemCount() { return [...GIFT_IDS, ...MEMORY_IDS].filter((id) => hasItem(id)).length; }
 function allMembersMet() { return memberMetCount() >= 5; }
 
 let state = readSave() || freshState();
@@ -1659,11 +2164,142 @@ const dom = {};
 ['hudZone', 'chipMembers', 'chipItems', 'btnNotebook', 'btnSound', 'btnHelp',
  'titleScreen', 'titleCanvas', 'btnContinue', 'btnStart', 'btnTitleNotebook',
  'screenBox', 'screenWrap', 'game', 'tags', 'zoneBanner', 'idleBar', 'idleKeys', 'idleObjective',
- 'dialogueBox', 'portraitWrap', 'portrait', 'dlgHead', 'dlgName', 'dlgBadge', 'dlgText', 'dlgChoices', 'dlgNext',
+ 'bossHud', 'bossHpFill', 'bossHpNum', 'lavaFlash',
+ 'dialogueZone', 'dialogueBox', 'portraitWrap', 'portrait', 'dlgHead', 'dlgName', 'dlgBadge', 'dlgText', 'dlgChoices', 'dlgNext',
  'endingScreen', 'endingCanvas', 'btnEndingNotebook', 'btnEndingTitle',
  'touchControls', 'touchA', 'touchNotebook',
- 'notebookModal', 'nbCount', 'nbGiftCount', 'nbMemCount', 'nbGifts', 'nbMemories', 'nbScroll', 'btnNbClose',
+ 'notebookModal', 'nbCount', 'nbExBadge', 'nbGiftCount', 'nbMemCount', 'nbGifts', 'nbMemories', 'nbEx', 'nbScroll', 'btnNbClose',
  'helpModal', 'btnHelpClose', 'btnGoTitle', 'toast'].forEach((id) => { dom[id] = $(id); });
+
+/* ============================================================
+   BGM 데이터 — Web Audio API 직접 합성 (외부 음원·악보 미사용)
+   - 원하시는 멜로디나 음원으로 바꿀 수 있도록 점수 데이터(BGM_BALLAD_SCORE,
+     BGM_BOSS_SCORE)와 재생 엔진(Sound.startBgm)을 분리해 두었습니다.
+   - BGM_BALLAD_SCORE: 타이틀·스튜디오·엔딩에서 흐르는 따뜻하고 아련한
+     오르골/일렉트릭 피아노 발라드 (오리지널 편곡).
+   - BGM_BOSS_SCORE: 히든 궁궐(위험이 보스방)의 어둡고 웅장한 8비트 보스 BGM.
+   ============================================================ */
+function noteFreq(name) {
+  const m = /^([A-G])(#|b)?(-?\d+)$/.exec(name);
+  if (!m) return 0;
+  const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
+  const acc = m[2] === '#' ? 1 : (m[2] === 'b' ? -1 : 0);
+  const midi = 12 * (Number(m[3]) + 1) + base + acc;
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+// 8분음표 1칸 = 1스텝, 8스텝 = 1마디, 총 8마디(64스텝) 발라드 점수
+const BGM_BALLAD_SCORE = {
+  lead: [
+    // 1마디 C
+    'E5', null, 'G5', null, 'C6', null, 'B5', 'G5',
+    // 2마디 G
+    'D5', null, 'G5', null, 'B5', null, 'A5', 'G5',
+    // 3마디 Am
+    'A5', null, 'E5', 'C5', 'E5', null, 'A5', 'G5',
+    // 4마디 F
+    'F5', null, 'A5', null, 'C6', null, 'A5', 'F5',
+    // 5마디 C
+    'G5', null, 'E5', 'G5', 'C6', null, 'D6', 'C6',
+    // 6마디 Em
+    'B5', null, 'G5', 'D5', 'G5', null, 'B5', 'D6',
+    // 7마디 F
+    'C6', null, 'A5', 'F5', 'A5', null, 'G5', 'F5',
+    // 8마디 G
+    'G5', null, 'D5', 'G5', 'B5', null, 'D6', null
+  ],
+  chords: [
+    ['C4', 'E4', 'G4', 'C5'],
+    ['B3', 'D4', 'G4', 'B4'],
+    ['A3', 'C4', 'E4', 'A4'],
+    ['A3', 'C4', 'F4', 'A4'],
+    ['C4', 'E4', 'G4', 'C5'],
+    ['G3', 'B3', 'E4', 'G4'],
+    ['A3', 'C4', 'F4', 'A4'],
+    ['B3', 'D4', 'G4', 'B4']
+  ],
+  bass: ['C3', 'G2', 'A2', 'F2', 'C3', 'E2', 'F2', 'G2'],
+  arpPattern: [0, 1, 2, 1, 3, 2, 1, 2]
+};
+
+function makeBalladTrack(o) {
+  const score = BGM_BALLAD_SCORE;
+  const steps = [];
+  for (let i = 0; i < 64; i++) {
+    const bar = Math.floor(i / 8), st = i % 8;
+    const chord = score.chords[bar].map(noteFreq);
+    const ev = [];
+    const lead = score.lead[i];
+    if (lead) ev.push({ f: noteFreq(lead), d: o.stepDur * 1.9, k: 'bell', v: o.leadVol });
+    ev.push({ f: chord[score.arpPattern[st]], d: o.stepDur * 1.35, k: 'ep', v: o.arpVol });
+    if (st === 0) {
+      for (const f of chord) ev.push({ f, d: o.stepDur * 7.8, k: 'pad', v: o.padVol });
+      ev.push({ f: noteFreq(score.bass[bar]), d: o.stepDur * 3.6, k: 'bass', v: o.bassVol });
+    }
+    if (st === 4) ev.push({ f: noteFreq(score.bass[bar]), d: o.stepDur * 2.6, k: 'bass', v: o.bassVol * 0.8 });
+    if (o.rich) {
+      if (lead) ev.push({ f: noteFreq(lead) * 2, d: o.stepDur * 1.1, k: 'bell', v: o.leadVol * 0.28 });
+      if (st === 0) for (const f of chord) ev.push({ f: f * 2, d: o.stepDur * 7.5, k: 'pad', v: o.padVol * 0.45 });
+      if (st === 2 || st === 6) ev.push({ f: chord[3] * 2, d: o.stepDur * 0.8, k: 'bell', v: o.arpVol * 0.6 });
+    }
+    steps.push(ev);
+  }
+  return { stepDur: o.stepDur, steps };
+}
+
+// 8비트 보스 BGM 점수 (D 단조, 64스텝)
+const BGM_BOSS_SCORE = {
+  bass: [
+    'D2', 'D2', 'D2', 'D2', 'D2', 'D2', 'D2', 'D2',
+    'D2', 'D2', 'D2', 'D2', 'F2', 'F2', 'E2', 'D2',
+    'Bb1', 'Bb1', 'Bb1', 'Bb1', 'Bb1', 'Bb1', 'Bb1', 'Bb1',
+    'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'C2', 'A1',
+    'D2', 'D2', 'D2', 'D2', 'D2', 'D2', 'D2', 'D2',
+    'D2', 'D2', 'D2', 'D2', 'F2', 'F2', 'G2', 'A2',
+    'G2', 'G2', 'G2', 'G2', 'G2', 'G2', 'G2', 'G2',
+    'A2', 'A2', 'A2', 'A2', 'A2', 'A2', 'C2', 'A1'
+  ],
+  lead: [
+    'D4', 'F4', 'A4', 'D5', 'A4', 'F4', 'D4', 'F4',
+    'D4', 'F4', 'A4', 'D5', 'F5', 'E5', 'D5', 'A4',
+    'Bb3', 'D4', 'F4', 'Bb4', 'F4', 'D4', 'Bb3', 'D4',
+    'A3', 'C#4', 'E4', 'A4', 'E4', 'C#4', 'A3', 'E4',
+    'D4', 'F4', 'A4', 'D5', 'A4', 'F4', 'D4', 'F4',
+    'D4', 'F4', 'A4', 'D5', 'F5', 'A5', 'G5', 'F5',
+    'G4', 'Bb4', 'D5', 'G5', 'D5', 'Bb4', 'G4', 'Bb4',
+    'A4', 'C#5', 'E5', 'A5', 'G5', 'E5', 'C#5', 'A4'
+  ],
+  chords: [
+    ['D3', 'F3', 'A3'], ['D3', 'F3', 'A3'], ['Bb2', 'D3', 'F3'], ['A2', 'C#3', 'E3'],
+    ['D3', 'F3', 'A3'], ['D3', 'F3', 'A3'], ['G2', 'Bb2', 'D3'], ['A2', 'C#3', 'E3']
+  ]
+};
+
+function makeBossTrack() {
+  const stepDur = 0.15;
+  const sc = BGM_BOSS_SCORE;
+  const steps = [];
+  for (let i = 0; i < 64; i++) {
+    const bar = Math.floor(i / 8), st = i % 8;
+    const ev = [];
+    ev.push({ f: noteFreq(sc.bass[i]), d: stepDur * 0.9, k: 'pulse', v: 0.05 });
+    ev.push({ f: noteFreq(sc.lead[i]), d: stepDur * 0.8, k: 'pulse', v: 0.045 });
+    if (st === 0) {
+      for (const n of sc.chords[bar]) ev.push({ f: noteFreq(n) * 2, d: stepDur * 7.5, k: 'pad', v: 0.022 });
+      ev.push({ f: 72, d: stepDur * 1.4, k: 'bass', v: 0.11 });
+    }
+    if (st === 4) ev.push({ f: 72, d: stepDur * 1.0, k: 'bass', v: 0.08 });
+    if (st % 2 === 1) ev.push({ f: 1800, d: stepDur * 0.18, k: 'pulse', v: 0.008 });
+    steps.push(ev);
+  }
+  return { stepDur, steps };
+}
+
+const BGM_TRACKS = {
+  main: makeBalladTrack({ stepDur: 0.36, leadVol: 0.085, arpVol: 0.045, padVol: 0.026, bassVol: 0.055, rich: false }),
+  ending: makeBalladTrack({ stepDur: 0.40, leadVol: 0.095, arpVol: 0.055, padVol: 0.042, bassVol: 0.07, rich: true }),
+  boss: makeBossTrack()
+};
 
 const Sound = (() => {
   let ctx = null, master = null, enabled = true;
@@ -1682,30 +2318,88 @@ const Sound = (() => {
     if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
     return ctx;
   }
-  function tone(freq, dur, type = 'square', vol = 0.3, delay = 0, slideTo) {
+  function toneAt(freq, when, dur, type = 'square', vol = 0.3, slideTo, attack = 0.008) {
     if (!enabled) return;
     const c = ensure(); if (!c) return;
     try {
-      const t0 = c.currentTime + delay;
       const o = c.createOscillator();
       const gn = c.createGain();
       o.type = type;
-      o.frequency.setValueAtTime(freq, t0);
-      if (slideTo) o.frequency.linearRampToValueAtTime(slideTo, t0 + dur);
-      gn.gain.setValueAtTime(0.0001, t0);
-      gn.gain.linearRampToValueAtTime(vol, t0 + 0.008);
-      gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.frequency.setValueAtTime(freq, when);
+      if (slideTo) o.frequency.linearRampToValueAtTime(slideTo, when + dur);
+      gn.gain.setValueAtTime(0.0001, when);
+      gn.gain.linearRampToValueAtTime(Math.max(0.0003, vol), when + Math.min(attack, dur * 0.5));
+      gn.gain.exponentialRampToValueAtTime(0.0001, when + dur);
       o.connect(gn); gn.connect(master);
-      o.start(t0); o.stop(t0 + dur + 0.03);
+      o.start(when); o.stop(when + dur + 0.03);
     } catch (e) {}
   }
+  function tone(freq, dur, type = 'square', vol = 0.3, delay = 0, slideTo) {
+    const c = ensure(); if (!c) return;
+    toneAt(freq, c.currentTime + delay, dur, type, vol, slideTo);
+  }
+  let bgmNotes = 0;
+  function playNote(ev, when) {
+    const f = ev.f; if (!f) return;
+    bgmNotes++;
+    if (ev.k === 'bell') {
+      toneAt(f, when, ev.d, 'triangle', ev.v);
+      toneAt(f * 2, when, ev.d * 0.55, 'sine', ev.v * 0.45);
+      toneAt(f * 3.01, when, ev.d * 0.3, 'sine', ev.v * 0.16);
+    } else if (ev.k === 'ep') {
+      toneAt(f, when, ev.d, 'triangle', ev.v, undefined, 0.012);
+      toneAt(f, when, ev.d, 'sine', ev.v * 0.7, undefined, 0.012);
+    } else if (ev.k === 'pad') {
+      toneAt(f, when, ev.d, 'sine', ev.v, undefined, Math.min(0.45, ev.d * 0.25));
+    } else if (ev.k === 'bass') {
+      toneAt(f, when, ev.d, 'triangle', ev.v, undefined, 0.01);
+      toneAt(f, when, ev.d, 'sine', ev.v * 0.8, undefined, 0.01);
+    } else if (ev.k === 'pulse') {
+      toneAt(f, when, ev.d, 'square', ev.v);
+    } else {
+      toneAt(f, when, ev.d, ev.k || 'triangle', ev.v);
+    }
+  }
+  // ---- BGM 시퀀서 ----
+  let bgmTrack = null, bgmTimer = null, bgmStep = 0, bgmNext = 0;
+  function bgmPause() {
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    bgmNext = 0;
+  }
+  function bgmPump() {
+    if (!enabled || !bgmTrack) return;
+    const c = ensure(); if (!c || c.state !== 'running') return;
+    const tr = BGM_TRACKS[bgmTrack]; if (!tr) return;
+    if (!bgmNext || bgmNext < c.currentTime - 0.5) bgmNext = c.currentTime + 0.05;
+    let guard = 0;
+    while (bgmNext < c.currentTime + 0.35 && guard++ < 32) {
+      const evs = tr.steps[bgmStep % tr.steps.length];
+      if (evs) for (const ev of evs) playNote(ev, bgmNext);
+      bgmNext += tr.stepDur;
+      bgmStep++;
+    }
+  }
+  function startBgm(name) {
+    if (!BGM_TRACKS[name]) return;
+    if (bgmTrack === name && bgmTimer) return;
+    bgmPause();
+    bgmTrack = name; bgmStep = 0; bgmNext = 0;
+    if (enabled) bgmTimer = setInterval(bgmPump, 60);
+    bgmPump();
+  }
+  function stopBgm() { bgmPause(); bgmTrack = null; bgmStep = 0; }
   return {
     ensure,
     available() { return !!(window.AudioContext || window.webkitAudioContext); },
     get enabled() { return enabled; },
     setEnabled(v) {
       enabled = !!v;
-      if (enabled) ensure();
+      if (enabled) {
+        ensure();
+        if (bgmTrack && !bgmTimer) { bgmNext = 0; bgmTimer = setInterval(bgmPump, 60); }
+      } else {
+        bgmPause();
+      }
       try { localStorage.setItem(MUTE_KEY, enabled ? '0' : '1'); } catch (e) {}
       if (enabled) this.open();
     },
@@ -1717,7 +2411,13 @@ const Sound = (() => {
     deny() { tone(150, 0.12, 'sawtooth', 0.12); },
     stepOk() { tone(520, 0.04, 'triangle', 0.14); },
     item() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.11, 'square', 0.22, i * 0.08)); },
-    ending() { [392, 494, 587, 784, 988].forEach((f, i) => tone(f, 0.5, 'triangle', 0.18, i * 0.16)); }
+    ending() { [392, 494, 587, 784, 988].forEach((f, i) => tone(f, 0.5, 'triangle', 0.18, i * 0.16)); },
+    bossEnter() { [196, 147, 110, 82].forEach((f, i) => tone(f, 0.28, 'sawtooth', 0.14, i * 0.11)); },
+    bossHit() { tone(330, 0.06, 'square', 0.18); tone(165, 0.16, 'sawtooth', 0.18, 0.05, 82); },
+    bossWrong() { tone(110, 0.25, 'sawtooth', 0.22, 0, 60); tone(70, 0.3, 'square', 0.18, 0.05); },
+    bossDefeat() { [392, 523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.16, 'square', 0.18, i * 0.09)); },
+    startBgm, stopBgm,
+    bgmInfo() { return { track: bgmTrack, enabled, active: !!bgmTimer, step: bgmStep, notes: bgmNotes, ctxState: ctx ? ctx.state : null }; }
   };
 })();
 
@@ -1725,6 +2425,7 @@ const Sound = (() => {
    게임 상태 · 루프 변수
    ============================================================ */
 let mode = 'title';               // title | play | ending
+let world = 'studio';             // studio | palace
 let modalOpen = null;             // null | 'notebook' | 'help'
 let dlgActive = false;
 let frames = [];                  // [{arr, i}]
@@ -1739,6 +2440,8 @@ let timeAcc = 0;
 let titleT = 0, endingT = 0;
 let currentTarget = null;
 let currentZone = null;
+let bossHp = 100, bossRound = 0, bossFails = 0;
+let shakeTimer = 0, flashTimer = 0;
 let ugoStatusIdx = 0, ugoStatusT = 0;
 const UGO_STATUS = ['ㅇㅇ', '...', '열정'];
 
@@ -1746,6 +2449,7 @@ let titleBg = null, endingBg = null;
 let titleCtx = null, endingCtx = null, playCtx = null;
 
 buildMapCanvas();
+buildPalaceMapCanvas();
 playCtx = dom.game.getContext('2d');
 titleCtx = dom.titleCanvas.getContext('2d');
 endingCtx = dom.endingCanvas.getContext('2d');
@@ -1814,6 +2518,13 @@ function initTags() {
   guide.hidden = true;
   dom.tags.appendChild(guide);
   tagEls.guide = guide;
+
+  const bossTag = document.createElement('div');
+  bossTag.className = 'tag member-tag boss-tag';
+  bossTag.textContent = '🔥 위험이';
+  bossTag.hidden = true;
+  dom.tags.appendChild(bossTag);
+  tagEls.boss = bossTag;
 }
 function placeTag(el, sx, sy) {
   el.style.left = (Math.max(0, Math.min(VIEW_W, sx)) / VIEW_W * 100).toFixed(2) + '%';
@@ -1949,9 +2660,12 @@ function bindClick(el, fn) {
 /* ============================================================
    이동 · 충돌 · 상호작용
    ============================================================ */
+function activeGrid() { return world === 'palace' ? PALACE_GRID : GRID; }
+function activeEntities() { return world === 'palace' ? PALACE_ENTITIES : ENTITIES; }
 function isSolidTile(tx, ty) {
   if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
-  return SOLID_TILES.has(GRID[ty][tx]);
+  const grid = activeGrid();
+  return world === 'palace' ? PALACE_SOLID_TILES.has(grid[ty][tx]) : SOLID_TILES.has(grid[ty][tx]);
 }
 function canStand(x, y) {
   const l = x - 5, r = x + 5, t = y - 8, b = y;
@@ -1960,7 +2674,7 @@ function canStand(x, y) {
       if (isSolidTile(tx, ty)) return false;
     }
   }
-  for (const e of ENTITIES) {
+  for (const e of activeEntities()) {
     if (!e.solid) continue;
     const s = e.solid;
     if (l < s.x + s.w && r > s.x && t < s.y + s.h && b > s.y) return false;
@@ -1990,8 +2704,9 @@ function computeTarget() {
     [cx + dx * 14, cy + dy * 14]
   ];
   let best = null, bestD = Infinity;
-  for (const e of ENTITIES) {
-    if (e.kind !== 'member' && e.kind !== 'object') continue;
+  const INTERACTIVE = { member: 1, object: 1, crack: 1, boss: 1, palaceObj: 1, exitcrack: 1 };
+  for (const e of activeEntities()) {
+    if (!INTERACTIVE[e.kind] || !e.ia) continue;
     const r = e.ia;
     let hit = false;
     for (const [qx, qy] of pts) { if (pointInRect(qx, qy, r)) { hit = true; break; } }
@@ -2034,9 +2749,11 @@ function updatePlayer(dt) {
 function speakerInfo(who, itemId) {
   if (who === 'narr') return { name: '나레이션', color: '#f4ead2' };
   if (who === 'item') {
-    const it = ITEMS[itemId];
-    return { name: it.kind === '기념품' ? '기념품 획득' : '추억 기록', color: '#ffd447' };
+    const it = getItemDef(itemId);
+    const label = it.kind === '기념품' ? '기념품 획득' : (it.kind === '히든 기록' ? '히든 기록 해금' : '추억 기록');
+    return { name: label, color: '#ffd447' };
   }
+  if (who === 'wihum') return { name: '위험이', color: '#ff6155' };
   if (MEMBERS[who]) return { name: MEMBERS[who].name, color: MEMBERS[who].accent };
   return { name: who, color: '#f4ead2' };
 }
@@ -2046,7 +2763,7 @@ function drawPortrait(who, itemId) {
   g.imageSmoothingEnabled = false;
   g.clearRect(0, 0, cv.width, cv.height);
   if (who === 'item') {
-    const icon = ICONS[ITEMS[itemId].icon];
+    const icon = ICONS[getItemDef(itemId).icon];
     cv.width = 16; cv.height = 16;
     g.drawImage(icon, 0, 0);
     return;
@@ -2076,6 +2793,8 @@ function setDialogueVisible(on) {
     dom.dlgNext.hidden = true;
     choiceActive = false;
     dlg = null;
+    dom.dialogueZone.classList.remove('boss-mode');
+    dom.dlgBadge.classList.remove('boss-badge');
   }
 }
 
@@ -2085,12 +2804,18 @@ function displayLine(beat) {
   dom.dlgName.textContent = info.name;
   dom.dlgName.style.color = beat.who === 'ugo' ? '#fff1f7' : (info.color === '#f4e6c8' ? '#ffe9c4' : info.color);
   // 배지
+  dom.dlgBadge.classList.remove('boss-badge');
+  dom.dialogueZone.classList.toggle('boss-mode', beat.who === 'wihum');
   if (beat.who === 'item') {
     dom.dlgBadge.hidden = false;
-    dom.dlgBadge.textContent = ITEMS[beat.itemId].name;
+    dom.dlgBadge.textContent = getItemDef(beat.itemId).name;
   } else if (beat.who === 'ugo') {
     dom.dlgBadge.hidden = false;
     dom.dlgBadge.textContent = '안대: ' + UGO_STATUS[ugoStatusIdx];
+  } else if (beat.who === 'wihum') {
+    dom.dlgBadge.hidden = false;
+    dom.dlgBadge.textContent = '🔥 [최종보스] 금기의 전 멤버';
+    dom.dlgBadge.classList.add('boss-badge');
   } else {
     dom.dlgBadge.hidden = true;
     dom.dlgBadge.textContent = '';
@@ -2148,12 +2873,13 @@ function stepBeat() {
 
   if (beat.give) {
     const id = beat.give;
-    const it = ITEMS[id];
+    const it = getItemDef(id);
     const isNew = !state.items[id];
     state.items[id] = true;
     if (isNew) {
       Sound.item();
-      showToast((it.kind === '기념품' ? '기념품 획득' : '추억 기록') + ' · ' + it.name);
+      const label = it.kind === '기념품' ? '기념품 획득' : (it.kind === '히든 기록' ? '히든 기록 해금' : '추억 기록');
+      showToast(label + ' · ' + it.name);
     }
     updateHud();
     writeSave(); saveExists = true;
@@ -2161,6 +2887,7 @@ function stepBeat() {
     return;
   }
   if (beat.choice) {
+    if (beat.text && beat.who) { displayLine(beat); finishTyping(); }
     showChoice(beat);
     return;
   }
@@ -2235,6 +2962,25 @@ function primaryAction() {
 function interactWith(ent) {
   if (ent.kind === 'member') {
     const id = ent.memberId, m = MEMBERS[id];
+    // 히든: 금단의 궁궐에서 돌아온 뒤 낭만숟가락의 당황한 첫 반응
+    if (id === 'spoon' && state.flags.bossDefeated && !state.flags.spoonSawBoss) {
+      state.flags.spoonSawBoss = true;
+      let base;
+      if (!hasItem(m.item)) {
+        base = m.script;
+      } else {
+        const n = state.talk[id] || 0;
+        state.talk[id] = n + 1;
+        base = m.again[n % m.again.length];
+      }
+      const react = [
+        { who: 'spoon', text: '…어, 에구? 왜 그렇게 보는 거야…?' },
+        { who: 'spoon', text: '방금 거기 갔다 온 거 아니지?! 아무것도 못 본 거야!! 자, 아바라 한 잔 마시고 기억 지워!' }
+      ];
+      runScript(typeof base === 'string' ? react.concat([{ who: 'spoon', text: base }]) : react.concat(base));
+      faceMember(ent);
+      return;
+    }
     if (!hasItem(m.item)) {
       runScript(m.script);
     } else {
@@ -2244,6 +2990,41 @@ function interactWith(ent) {
     }
     // 대화 방향으로 멤버도 플레이어를 바라봄
     faceMember(ent);
+    return;
+  }
+  if (ent.kind === 'crack') {
+    runScript(CRACK_SCRIPT);
+    return;
+  }
+  if (ent.kind === 'boss') {
+    if (hasItem('ex_wihum')) {
+      runScript([{ who: 'wihum', text: '…또 왔는가, 꼬마 에구. 금기의 자리는 이미 비었다. 어서 돌아가라. …아바라 한 잔은 덤으로 두지.' }]);
+    } else {
+      startBossBattle();
+    }
+    ent.dir = 'down';
+    return;
+  }
+  if (ent.kind === 'palaceObj') {
+    const data = PALACE_TABLETS[ent.tabletKey];
+    if (state.flags['read_' + ent.tabletKey]) {
+      runScript([{ who: 'narr', text: data.again }]);
+    } else {
+      state.flags['read_' + ent.tabletKey] = true;
+      runScript(data.script);
+    }
+    return;
+  }
+  if (ent.kind === 'exitcrack') {
+    runScript([{ who: 'narr', text: '뒤쪽의 흑요석 균열이 희미하게 빛난다. 스튜디오로 돌아가시겠습니까?', choice: [
+      { label: '돌아간다 — 스튜디오로', then: [
+        { do: returnFromPalace },
+        { who: 'narr', text: '흑요석 균열을 지나 스튜디오로 돌아왔다.' }
+      ] },
+      { label: '아직 궁궐에 남는다', then: [
+        { who: 'narr', text: hasItem('ex_wihum') ? '…옥좌는 이미 비었다. 그래도 붉은 촛불은 타오르고 있다.' : '…아직 옥좌의 주인이 기다리고 있다.' }
+      ] }
+    ] }]);
     return;
   }
   if (ent.kind === 'object') {
@@ -2293,7 +3074,7 @@ function syncAndSave() {
 function updateHud() {
   const mc = memberMetCount(), ic = itemCount();
   dom.chipMembers.innerHTML = `<span class="chip-label">멤버 </span><b>${mc}</b>/5`;
-  dom.chipItems.innerHTML = `<span class="chip-label">추억 </span><b>${ic}</b>/10`;
+  dom.chipItems.innerHTML = `<span class="chip-label">추억 </span><b>${ic}</b>/10` + (hasItem('ex_wihum') ? ' <span class="chip-ex">EX</span>' : '');
   if (currentZone) dom.hudZone.textContent = ZONES[currentZone].short;
   updateIdle();
   // 수첩 열려 있으면 갱신
@@ -2306,7 +3087,11 @@ function updateIdle() {
     : '방향키/WASD 이동 · Space 조사 · Tab 수첩';
   const mc = memberMetCount();
   let txt;
-  if (mc >= 5 && !state.endingSeen) {
+  if (world === 'palace') {
+    txt = hasItem('ex_wihum')
+      ? '금단의 궁궐을 빠져나가 스튜디오로 돌아가자. (아래쪽 귀환 균열)'
+      : '금단의 궁궐 — 위험의 어전. 붉은 카펫을 따라 옥좌 앞의 주인에게 말을 걸어 보자.';
+  } else if (mc >= 5 && !state.endingSeen) {
     txt = '모든 멤버를 만났어요! 편집실(오른쪽 아래)의 ‘마지막 모니터’로 가 보세요.';
   } else if (mc >= 5) {
     txt = '수첩에서 모은 추억을 다시 볼 수 있어요. 함께해 줘서 고마워요, 에구!';
@@ -2346,15 +3131,50 @@ function buildNotebookItem(id) {
   card.appendChild(iconBox); card.appendChild(info);
   return card;
 }
+function buildExNotebookCard() {
+  const it = EX_ITEMS.ex_wihum;
+  const unlocked = hasItem('ex_wihum');
+  const card = document.createElement('div');
+  card.className = 'ex-card' + (unlocked ? ' unlocked' : ' locked');
+  card.dataset.item = 'ex_wihum';
+  const iconBox = document.createElement('div');
+  iconBox.className = 'ex-icon';
+  if (unlocked) {
+    const cv = makeCanvas(16, 16);
+    cv.getContext('2d').drawImage(ICONS[it.icon], 0, 0);
+    iconBox.appendChild(cv);
+  } else {
+    iconBox.textContent = '?';
+  }
+  const info = document.createElement('div');
+  info.className = 'ex-info';
+  const kind = document.createElement('div');
+  kind.className = 'ex-kind';
+  kind.textContent = '히든 기록 · ' + (unlocked ? '해금됨' : '미발견');
+  const name = document.createElement('div');
+  name.className = 'ex-name';
+  name.textContent = unlocked ? it.name : 'EX. ???';
+  const text = document.createElement('div');
+  text.className = 'ex-text';
+  text.textContent = unlocked ? it.desc : it.hint;
+  info.appendChild(kind); info.appendChild(name); info.appendChild(text);
+  card.appendChild(iconBox); card.appendChild(info);
+  return card;
+}
 function renderNotebook() {
   const total = itemCount();
   dom.nbCount.textContent = `${total} / 10`;
+  if (dom.nbExBadge) dom.nbExBadge.hidden = !hasItem('ex_wihum');
   dom.nbGiftCount.textContent = `${GIFT_IDS.filter(hasItem).length}/5`;
   dom.nbMemCount.textContent = `${MEMORY_IDS.filter(hasItem).length}/5`;
   dom.nbGifts.innerHTML = '';
   GIFT_IDS.forEach((id) => dom.nbGifts.appendChild(buildNotebookItem(id)));
   dom.nbMemories.innerHTML = '';
   MEMORY_IDS.forEach((id) => dom.nbMemories.appendChild(buildNotebookItem(id)));
+  if (dom.nbEx) {
+    dom.nbEx.innerHTML = '';
+    dom.nbEx.appendChild(buildExNotebookCard());
+  }
 }
 
 /* ============================================================
@@ -2399,6 +3219,72 @@ function closeModal() {
 }
 
 /* ============================================================
+   보스 HUD · 연출 · 맵 전환
+   ============================================================ */
+function showBossHud(on) {
+  if (!dom.bossHud) return;
+  dom.bossHud.hidden = !on;
+}
+function setBossHp(v) {
+  bossHp = Math.max(0, Math.min(100, Math.round(v)));
+  dom.bossHpFill.style.width = bossHp + '%';
+  dom.bossHpNum.textContent = String(bossHp);
+  dom.bossHud.classList.toggle('low', bossHp > 0 && bossHp <= 33);
+  dom.bossHud.classList.toggle('defeated', bossHp <= 0);
+}
+function bossWrongFeedback() {
+  bossFails++;
+  Sound.bossWrong();
+  dom.screenWrap.classList.remove('shake');
+  void dom.screenWrap.offsetWidth;
+  dom.screenWrap.classList.add('shake');
+  clearTimeout(shakeTimer);
+  shakeTimer = setTimeout(() => dom.screenWrap.classList.remove('shake'), 560);
+  dom.lavaFlash.hidden = false;
+  dom.lavaFlash.classList.remove('hit');
+  void dom.lavaFlash.offsetWidth;
+  dom.lavaFlash.classList.add('hit');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => { dom.lavaFlash.hidden = true; dom.lavaFlash.classList.remove('hit'); }, 720);
+  showToast('🔥 용암 데미지! …하지만 아직 쓰러지지 않았다.');
+}
+function startBossBattle() {
+  bossFails = 0;
+  bossRound = 1;
+  setBossHp(100);
+  Sound.bossEnter();
+  runScript(buildBossScript());
+}
+function switchToPalace() {
+  world = 'palace';
+  document.body.classList.add('palace-mode');
+  player.x = 288; player.y = 332; player.dir = 'up';
+  snapCamera(); clearHeldDirs();
+  currentZone = 'palace';
+  dom.hudZone.textContent = ZONES.palace.short;
+  dom.hudZone.classList.add('palace-zone');
+  showZoneBanner('palace');
+  showBossHud(true);
+  setBossHp(hasItem('ex_wihum') ? 0 : 100);
+  lastPromptKey = '';
+  Sound.bossEnter();
+  Sound.startBgm('boss');
+}
+function returnFromPalace() {
+  world = 'studio';
+  document.body.classList.remove('palace-mode');
+  dom.hudZone.classList.remove('palace-zone');
+  showBossHud(false);
+  dom.dialogueZone.classList.remove('boss-mode');
+  Sound.startBgm('main');
+  player.x = 540; player.y = 108; player.dir = 'left';
+  snapCamera(); clearHeldDirs();
+  currentZone = detectZone();
+  dom.hudZone.textContent = ZONES[currentZone].short;
+  lastPromptKey = '';
+}
+
+/* ============================================================
    타이틀 · 플레이 · 엔딩 전환
    ============================================================ */
 function snapCamera() {
@@ -2407,6 +3293,13 @@ function snapCamera() {
 }
 function enterPlay() {
   mode = 'play';
+  world = 'studio';
+  document.body.classList.remove('palace-mode');
+  dom.hudZone.classList.remove('palace-zone');
+  if (dom.bossHud) dom.bossHud.hidden = true;
+  dom.dialogueZone.classList.remove('boss-mode');
+  dom.dlgBadge.classList.remove('boss-badge');
+  Sound.startBgm('main');
   modalOpen = null;
   document.body.classList.add('playing');
   dom.titleScreen.hidden = true;
@@ -2446,6 +3339,12 @@ function continueGame() {
 function goTitle() {
   if (mode === 'play') writeSave();
   mode = 'title';
+  world = 'studio';
+  document.body.classList.remove('palace-mode');
+  dom.hudZone.classList.remove('palace-zone');
+  if (dom.bossHud) dom.bossHud.hidden = true;
+  dom.dialogueZone.classList.remove('boss-mode');
+  Sound.startBgm('main');
   modalOpen = null;
   document.body.classList.remove('playing');
   clearHeldDirs();
@@ -2459,6 +3358,7 @@ function goTitle() {
   tagEls.ugoPatch.hidden = true;
   tagEls.prompt.hidden = true;
   tagEls.guide.hidden = true;
+  if (tagEls.boss) tagEls.boss.hidden = true;
   refreshTitleButtons();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
@@ -2470,8 +3370,12 @@ function refreshTitleButtons() {
 }
 function showEnding() {
   mode = 'ending';
+  world = 'studio';
   modalOpen = null;
-  document.body.classList.remove('playing');
+  document.body.classList.remove('playing', 'palace-mode');
+  dom.hudZone.classList.remove('palace-zone');
+  if (dom.bossHud) dom.bossHud.hidden = true;
+  dom.dialogueZone.classList.remove('boss-mode');
   clearHeldDirs();
   dom.screenBox.hidden = true;
   dom.titleScreen.hidden = true;
@@ -2483,7 +3387,10 @@ function showEnding() {
   tagEls.ugoPatch.hidden = true;
   tagEls.prompt.hidden = true;
   tagEls.guide.hidden = true;
+  if (tagEls.boss) tagEls.boss.hidden = true;
+  Sound.stopBgm();
   Sound.ending();
+  setTimeout(() => { if (mode === 'ending') Sound.startBgm('ending'); }, 1300);
   updateHud();
 }
 
@@ -2492,9 +3399,11 @@ const ZONES = {
   debate: { short: '토론실', banner: '★ 토론실 — 쫀심토론과 검은 별' },
   living: { short: '거실', banner: '📷 거실 — 신년계획 사진보드' },
   editing: { short: '편집실', banner: '▶ 편집실 — 시작과 마지막 모니터' },
-  lobby: { short: '중앙 로비', banner: '중앙 로비 — 다섯 명의 이야기' }
+  lobby: { short: '중앙 로비', banner: '중앙 로비 — 다섯 명의 이야기' },
+  palace: { short: '금단의 궁궐', banner: '🔥 금단의 궁궐 — 위험의 어전' }
 };
 function detectZone() {
+  if (world === 'palace') return 'palace';
   const tx = Math.floor(player.x / TILE);
   const ty = Math.floor((player.y - 4) / TILE);
   if (ty <= 10) return tx <= 15 ? 'studio' : (tx >= 20 ? 'debate' : 'lobby');
@@ -2525,36 +3434,55 @@ function updateTags(target) {
     tagEls.ugoPatch.hidden = true;
     tagEls.prompt.hidden = true;
     tagEls.guide.hidden = true;
+    if (tagEls.boss) tagEls.boss.hidden = true;
     return;
   }
-  for (const id of MEMBER_ORDER) {
-    const ent = ENTITIES.find((e) => e.id === 'mem_' + id);
-    const el = tagEls[id];
-    const sx = ent.x - camX, sy = ent.y - 21 - camY;
-    if (sx < 10 || sx > VIEW_W - 10 || sy < 10 || sy > VIEW_H - 4) { el.hidden = true; continue; }
-    el.hidden = false;
-    el.classList.toggle('done', hasItem(MEMBERS[id].item));
-    placeTag(el, sx, sy);
-  }
-  const ugoEnt = ENTITIES.find((e) => e.id === 'mem_ugo');
-  const ux = ugoEnt.x - camX, uy = ugoEnt.y - 35 - camY;
-  if (ux < 12 || ux > VIEW_W - 12 || uy < 10 || uy > VIEW_H - 4) tagEls.ugoPatch.hidden = true;
-  else {
-    tagEls.ugoPatch.hidden = false;
-    tagEls.ugoPatch.textContent = UGO_STATUS[ugoStatusIdx];
-    placeTag(tagEls.ugoPatch, ux, uy);
+  if (world === 'studio') {
+    if (tagEls.boss) tagEls.boss.hidden = true;
+    for (const id of MEMBER_ORDER) {
+      const ent = ENTITIES.find((e) => e.id === 'mem_' + id);
+      const el = tagEls[id];
+      const sx = ent.x - camX, sy = ent.y - 21 - camY;
+      if (sx < 10 || sx > VIEW_W - 10 || sy < 10 || sy > VIEW_H - 4) { el.hidden = true; continue; }
+      el.hidden = false;
+      el.classList.toggle('done', hasItem(MEMBERS[id].item));
+      placeTag(el, sx, sy);
+    }
+    const ugoEnt = ENTITIES.find((e) => e.id === 'mem_ugo');
+    const ux = ugoEnt.x - camX, uy = ugoEnt.y - 35 - camY;
+    if (ux < 12 || ux > VIEW_W - 12 || uy < 10 || uy > VIEW_H - 4) tagEls.ugoPatch.hidden = true;
+    else {
+      tagEls.ugoPatch.hidden = false;
+      tagEls.ugoPatch.textContent = UGO_STATUS[ugoStatusIdx];
+      placeTag(tagEls.ugoPatch, ux, uy);
+    }
+  } else {
+    for (const id of MEMBER_ORDER) tagEls[id].hidden = true;
+    tagEls.ugoPatch.hidden = true;
+    const bossEnt = PALACE_ENTITIES.find((e) => e.kind === 'boss');
+    if (bossEnt && tagEls.boss) {
+      const sx = bossEnt.x - camX, sy = bossEnt.y - 24 - camY;
+      if (sx < 14 || sx > VIEW_W - 14 || sy < 10 || sy > VIEW_H - 4) tagEls.boss.hidden = true;
+      else {
+        tagEls.boss.hidden = false;
+        tagEls.boss.textContent = hasItem('ex_wihum') ? '👑 빈 옥좌' : '🔥 위험이';
+        tagEls.boss.classList.toggle('done', hasItem('ex_wihum'));
+        placeTag(tagEls.boss, sx, sy);
+      }
+    }
   }
 
   // 상호작용 프롬프트
   if (target && showTags && !modalOpen) {
     const touch = isTouchUI();
     let label;
-    if (target.kind === 'member') label = hasItem(target.item) ? '대화' : '말 걸기';
+    if (target.promptLabel) label = target.promptLabel;
+    else if (target.kind === 'member') label = hasItem(target.item) ? '대화' : '말 걸기';
     else label = '조사';
     const key = (touch ? 'A' : 'Space') + ' · ' + label + ' · ' + target.id;
     if (key !== lastPromptKey) { tagEls.prompt.textContent = (touch ? 'A' : 'Space') + ' · ' + label; lastPromptKey = key; }
     const sx = Math.max(26, Math.min(VIEW_W - 26, target.x - camX));
-    const topY = target.kind === 'member' ? target.y - 20 : target.y - target.spr.height;
+    const topY = target.spr ? target.y - target.spr.height : target.y - 20;
     const sy = Math.max(16, Math.min(VIEW_H - 2, topY - 15 - camY));
     tagEls.prompt.hidden = false;
     placeTag(tagEls.prompt, sx, sy);
@@ -2564,7 +3492,7 @@ function updateTags(target) {
   }
 
   // 마지막 모니터 안내 (모니터 앞에 서서 프롬프트가 뜨면 안내는 숨김)
-  const unlocked = allMembersMet() && !state.endingSeen && !(target && target.id === 'obj_monitor');
+  const unlocked = world === 'studio' && allMembersMet() && !state.endingSeen && !(target && target.id === 'obj_monitor');
   if (unlocked && showTags && !modalOpen) {
     const mon = ENTITIES.find((e) => e.id === 'obj_monitor');
     let sx = mon.x - camX, sy = mon.y - mon.spr.height - 6 - camY;
@@ -2588,16 +3516,83 @@ function drawShadow(g, sx, sy) {
   g.fillRect(sx - 3, sy - 3, 6, 1);
 }
 
+const EMBERS = Array.from({ length: 28 }, (_, i) => ({
+  x: (i * 83 + 19) % 320, y: (i * 47 + 11) % 180, ph: i * 1.9, sp: 6 + (i % 5) * 2.5,
+  col: i % 3 === 0 ? '#ffd447' : (i % 3 === 1 ? '#ff8a1e' : '#ff4b2b')
+}));
+
+function drawPalaceGroundFx(g, cxi, cyi) {
+  // 용암 해자 반짝임
+  const tx0 = Math.floor(cxi / TILE), ty0 = Math.floor(cyi / TILE);
+  for (let ty = ty0; ty <= ty0 + Math.ceil(VIEW_H / TILE) + 1; ty++) {
+    for (let tx = tx0; tx <= tx0 + Math.ceil(VIEW_W / TILE) + 1; tx++) {
+      if (PALACE_GRID[ty]?.[tx] !== 'L') continue;
+      const h = hash2(tx, ty);
+      const sx = tx * TILE - cxi, sy = ty * TILE - cyi;
+      const ph = Math.sin(timeAcc * 4 + (h % 17));
+      if (ph > 0.3) { g.fillStyle = '#fff3b0'; g.fillRect(sx + 3 + (h % 9), sy + 4 + ((h >> 3) % 8), 2, 1); }
+      if (ph < -0.5) { g.fillStyle = '#ffb347'; g.fillRect(sx + 2 + ((h >> 5) % 10), sy + 9 + ((h >> 2) % 4), 3, 1); }
+    }
+  }
+  // 화로 불빛
+  for (const e of PALACE_ENTITIES) {
+    if (!e.flame) continue;
+    const sx = e.x - cxi, sy = e.y - 12 - cyi;
+    if (sx < -44 || sx > VIEW_W + 44 || sy < -44 || sy > VIEW_H + 44) continue;
+    const flick = 0.85 + 0.15 * Math.sin(timeAcc * 11 + e.x * 0.7);
+    const grd = g.createRadialGradient(sx, sy, 2, sx, sy, 42);
+    grd.addColorStop(0, `rgba(255,150,50,${(0.26 * flick).toFixed(3)})`);
+    grd.addColorStop(1, 'rgba(255,60,0,0)');
+    g.fillStyle = grd; g.fillRect(sx - 42, sy - 42, 84, 84);
+  }
+}
+function drawPalaceAirFx(g, cxi, cyi) {
+  // 화로 불꽃 픽셀
+  for (const e of PALACE_ENTITIES) {
+    if (!e.flame) continue;
+    const sx = Math.round(e.x - cxi), base = Math.round(e.y - 16 - cyi);
+    if (sx < -12 || sx > VIEW_W + 12 || base < -16 || base > VIEW_H + 24) continue;
+    const f1 = Math.round(Math.sin(timeAcc * 9 + e.x) * 1.3);
+    const f2 = Math.round(Math.sin(timeAcc * 13 + e.y) * 1.1);
+    px(g, sx - 2, base - 5 + f1, 4, 6, '#ff7a1e');
+    px(g, sx - 1, base - 9 + f1, 2, 5, '#ffd447');
+    px(g, sx, base - 11 + f2, 1, 3, '#fff3b0');
+    px(g, sx - 2, base - 1, 4, 2, '#fff3b0');
+  }
+  // 공중 불씨
+  for (const p of EMBERS) {
+    const dx = (p.x + Math.sin(timeAcc * 0.7 + p.ph) * 10 + 320) % 320;
+    const dy = ((p.y - timeAcc * p.sp) % 180 + 180) % 180;
+    g.globalAlpha = 0.45 + 0.35 * Math.sin(timeAcc * 3 + p.ph);
+    g.fillStyle = p.col;
+    g.fillRect(Math.round(dx), Math.round(dy), 1, 1);
+    if (p.sp > 14) g.fillRect(Math.round(dx) + 1, Math.round(dy) + 1, 1, 1);
+  }
+  g.globalAlpha = 1;
+  // 어두운 붉은/보라 비네트
+  const grd = g.createRadialGradient(160, 92, 48, 160, 92, 210);
+  grd.addColorStop(0, 'rgba(28,0,24,0)');
+  grd.addColorStop(0.7, 'rgba(24,0,22,0.26)');
+  grd.addColorStop(1, 'rgba(10,0,14,0.62)');
+  g.fillStyle = grd; g.fillRect(0, 0, VIEW_W, VIEW_H);
+  // 옥좌 쪽 붉은 빛줄기
+  g.fillStyle = 'rgba(255,60,80,0.05)';
+  g.fillRect(110, 0, 100, 96);
+}
+
 function renderPlay() {
   const g = playCtx;
   g.imageSmoothingEnabled = false;
   const cxi = Math.round(camX), cyi = Math.round(camY);
-  g.fillStyle = '#120f20'; g.fillRect(0, 0, VIEW_W, VIEW_H);
-  g.drawImage(mapCanvas, cxi, cyi, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
+  const inPalace = world === 'palace';
+  g.fillStyle = inPalace ? '#0a030c' : '#120f20'; g.fillRect(0, 0, VIEW_W, VIEW_H);
+  g.drawImage(inPalace ? palaceMapCanvas : mapCanvas, cxi, cyi, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
+  if (inPalace) drawPalaceGroundFx(g, cxi, cyi);
 
   // 깊이 정렬
+  const ents = inPalace ? PALACE_ENTITIES : ENTITIES;
   const list = [];
-  for (const e of ENTITIES) if (e.kind === 'member' || e.spr) list.push(e);
+  for (const e of ents) if (e.kind === 'member' || e.kind === 'boss' || e.spr) list.push(e);
   list.push({ isPlayer: true, y: player.y });
   list.sort((a, b) => a.y - b.y);
 
@@ -2621,37 +3616,58 @@ function renderPlay() {
       g.drawImage(fr, fx, fy);
       continue;
     }
+    if (d.kind === 'boss') {
+      const ch = CHAR.wihum;
+      const fr = ch.frames[d.dir] ? ch.frames[d.dir][0] : ch.frames.down[0];
+      const fx = Math.round(d.x - 8 - cxi), fy = Math.round(d.y - 20 - cyi);
+      if (fx > VIEW_W || fx + 16 < 0 || fy > VIEW_H || fy + 20 < 0) continue;
+      drawShadow(g, fx + 8, fy + 19);
+      if (hasItem('ex_wihum')) {
+        g.globalAlpha = 0.5;
+        g.drawImage(fr, fx, fy);
+        g.globalAlpha = 1;
+      } else {
+        const aura = 0.16 + 0.10 * Math.sin(timeAcc * 4);
+        g.fillStyle = `rgba(255,70,50,${aura.toFixed(3)})`;
+        g.fillRect(fx - 2, fy - 2, 20, 22);
+        g.drawImage(fr, fx, fy);
+      }
+      continue;
+    }
     const sx = Math.round(d.x - d.spr.width / 2 - cxi);
     const sy = Math.round(d.y - d.spr.height - cyi);
     if (sx > VIEW_W || sx + d.spr.width < 0 || sy > VIEW_H || sy + d.spr.height < 0) continue;
     g.drawImage(d.spr, sx, sy);
   }
 
-  // 미수집 오브젝트 반짝임
-  for (const e of ENTITIES) {
-    if (e.kind !== 'object') continue;
-    if (hasItem(e.item) && e.objId !== 'monitor') continue;
-    const sx = Math.round(e.x - cxi);
-    const top = Math.round(e.y - e.spr.height - cyi) - 2;
-    if (sx < -8 || sx > VIEW_W + 8 || top < -8 || top > VIEW_H + 8) continue;
-    if (!hasItem(e.item) || (e.objId === 'monitor' && allMembersMet() && !state.endingSeen)) {
-      const oy = Math.round(Math.sin(timeAcc * 3 + e.x * 0.1) * 2);
-      const big = e.objId === 'monitor' && allMembersMet();
-      g.fillStyle = '#ffd447';
-      g.fillRect(sx - 1, top + oy - 1, 3, 3);
-      g.fillStyle = '#fff6c8';
-      g.fillRect(sx, top + oy - 2, 1, 5);
-      g.fillRect(sx - 2, top + oy, 5, 1);
-      if (big) { g.fillStyle = '#ffd447'; g.fillRect(sx - 4, top + oy, 1, 1); g.fillRect(sx + 4, top + oy, 1, 1); }
+  if (!inPalace) {
+    // 미수집 오브젝트 반짝임
+    for (const e of ENTITIES) {
+      if (e.kind !== 'object') continue;
+      if (hasItem(e.item) && e.objId !== 'monitor') continue;
+      const sx = Math.round(e.x - cxi);
+      const top = Math.round(e.y - e.spr.height - cyi) - 2;
+      if (sx < -8 || sx > VIEW_W + 8 || top < -8 || top > VIEW_H + 8) continue;
+      if (!hasItem(e.item) || (e.objId === 'monitor' && allMembersMet() && !state.endingSeen)) {
+        const oy = Math.round(Math.sin(timeAcc * 3 + e.x * 0.1) * 2);
+        const big = e.objId === 'monitor' && allMembersMet();
+        g.fillStyle = '#ffd447';
+        g.fillRect(sx - 1, top + oy - 1, 3, 3);
+        g.fillStyle = '#fff6c8';
+        g.fillRect(sx, top + oy - 2, 1, 5);
+        g.fillRect(sx - 2, top + oy, 5, 1);
+        if (big) { g.fillStyle = '#ffd447'; g.fillRect(sx - 4, top + oy, 1, 1); g.fillRect(sx + 4, top + oy, 1, 1); }
+      }
     }
-  }
-
-  // 공기 중 미세 먼지 (담백하게)
-  for (const p of DUST) {
-    const dx = (p.x + Math.sin(timeAcc * 0.5 + p.ph) * 8 + 320) % 320;
-    const dy = (p.y - timeAcc * p.sp * 2 + 180 * 4) % 180;
-    g.fillStyle = 'rgba(255,232,180,0.30)';
-    g.fillRect(Math.round(dx), Math.round(dy), 1, 1);
+    // 공기 중 미세 먼지 (담백하게)
+    for (const p of DUST) {
+      const dx = (p.x + Math.sin(timeAcc * 0.5 + p.ph) * 8 + 320) % 320;
+      const dy = (p.y - timeAcc * p.sp * 2 + 180 * 4) % 180;
+      g.fillStyle = 'rgba(255,232,180,0.30)';
+      g.fillRect(Math.round(dx), Math.round(dy), 1, 1);
+    }
+  } else {
+    drawPalaceAirFx(g, cxi, cyi);
   }
 }
 
@@ -2762,7 +3778,7 @@ function updatePlay(dt) {
 
   updatePlayer(dt);
   // 멤버 시선
-  for (const e of ENTITIES) {
+  for (const e of activeEntities()) {
     if (e.kind !== 'member') continue;
     const dx = player.x - e.x, dy = (player.y - 4) - (e.y - 8);
     if (Math.hypot(dx, dy) < 64) {
@@ -2857,6 +3873,9 @@ function init() {
   window.__erai = {
     get mode() { return mode; },
     get modal() { return modalOpen; },
+    get world() { return world; },
+    get boss() { return { hp: bossHp, round: bossRound, fails: bossFails, defeated: !!state.flags.bossDefeated, hudVisible: dom.bossHud ? !dom.bossHud.hidden : false }; },
+    get bgm() { return Sound.bgmInfo(); },
     get player() { return { x: player.x, y: player.y, dir: player.dir, moving: player.moving, frame: player.frame, camX: Math.round(camX), camY: Math.round(camY) }; },
     get dialogue() {
       if (!dlgActive) return null;
@@ -2870,7 +3889,7 @@ function init() {
     get target() { return currentTarget ? { id: currentTarget.id, kind: currentTarget.kind, name: currentTarget.name } : null; },
     get state() { return JSON.parse(JSON.stringify(state)); },
     get hud() { return { members: memberMetCount(), items: itemCount(), zone: currentZone, objective: dom.idleObjective.textContent }; },
-    entities() { return ENTITIES.map((e) => ({ id: e.id, kind: e.kind, x: e.x, y: e.y, ia: e.ia })); },
+    entities() { return activeEntities().map((e) => ({ id: e.id, kind: e.kind, x: e.x, y: e.y, ia: e.ia })); },
     teleport(x, y, dir) { player.x = x; player.y = y; if (dir) player.dir = dir; snapCamera(); },
     isSolidTile(tx, ty) { return isSolidTile(tx, ty); },
     clickTitleContinue() { return !dom.btnContinue.hidden; }
@@ -2881,6 +3900,7 @@ function init() {
 
   refreshTitleButtons();
   dom.titleScreen.hidden = false;
+  Sound.startBgm('main');
   requestAnimationFrame(frameLoop);
 }
 

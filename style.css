@@ -649,3 +649,117 @@ body.playing #touchControls{ display:none; }
   #dialogueZone{ flex-basis:190px; height:190px; }
   #screenBox{ width:min(100%, calc((100dvh - 42px - 12px - 190px - 150px) * 16 / 9)); }
 }
+
+/* ============================================================
+   히든 궁궐 이스터에그 · 최종보스 HUD · 히든 기록(EX)
+   ============================================================ */
+.tag.boss-tag{
+  background:#2a0a14; color:#ffb199; border-color:#ff6155;
+  box-shadow:0 2px 0 rgba(0,0,0,.55); font-weight:900;
+}
+.tag.boss-tag.done{ opacity:.7; }
+
+#bossHud{
+  position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:min(88%, 440px);
+  background:linear-gradient(180deg, rgba(42,10,20,.94), rgba(20,6,20,.94));
+  border:2px solid #ff6155;
+  border-radius:4px;
+  box-shadow:0 2px 0 #000, 0 0 14px rgba(255,70,60,.35);
+  padding:3px 8px 5px;
+  pointer-events:none;
+  z-index:4;
+}
+.boss-hud-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.boss-hud-name{
+  font-size:11px; font-weight:900; color:#ffe1d6; letter-spacing:-.2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.boss-hud-hp{ font-size:10px; font-weight:900; color:#ffd447; flex:0 0 auto; }
+.boss-hp-track{
+  margin-top:3px; height:7px; background:#3a0f1a;
+  border:1px solid #0b0714; border-radius:2px; overflow:hidden;
+}
+.boss-hp-fill{
+  height:100%; width:100%;
+  background:linear-gradient(90deg,#ff3b30,#ff7a1e 55%,#ffd447);
+  transition:width .35s steps(6);
+}
+#bossHud.low .boss-hp-fill{ background:linear-gradient(90deg,#ff3b30,#ff8a1e); }
+#bossHud.defeated{ border-color:#8a6a2a; box-shadow:0 2px 0 #000; opacity:.9; }
+
+#lavaFlash{
+  position:absolute; inset:0; pointer-events:none; z-index:3; opacity:0;
+  background:radial-gradient(circle at 50% 70%, rgba(255,180,40,.55), rgba(255,60,20,.5) 60%, rgba(120,0,0,.55));
+}
+#lavaFlash.hit{ animation:lavaHit .7s ease-out 1; }
+@keyframes lavaHit{ 0%{ opacity:0; } 15%{ opacity:1; } 55%{ opacity:.7; } 100%{ opacity:0; } }
+
+#screenWrap.shake{ animation:screenShake .5s steps(2) 1; }
+@keyframes screenShake{
+  0%{ transform:translate(0,0); }
+  15%{ transform:translate(-5px,2px); }
+  30%{ transform:translate(5px,-2px); }
+  45%{ transform:translate(-4px,-2px); }
+  60%{ transform:translate(4px,2px); }
+  75%{ transform:translate(-2px,1px); }
+  100%{ transform:translate(0,0); }
+}
+
+body.palace-mode #hud{ border-bottom-color:#5a1a2a; }
+body.palace-mode #screenFrame{ background:#e0a377; }
+body.palace-mode #dialogueZone{ background:#190b18; border-color:#e0a377; }
+body.palace-mode #zoneBanner{ border-color:#ff9a7a; color:#ffb199; }
+body.palace-mode #portraitWrap{ border-color:#e0a377; box-shadow:inset 0 0 0 2px #3a1424; }
+.hud-zone.palace-zone{ color:#ffb199; border-color:#7a2a34; background:#2a0d16; }
+
+#dialogueZone.boss-mode{ background:#1c0916; border-color:#ff9a84; }
+#dialogueZone.boss-mode #dlgName{ color:#ff8f7a; }
+#dlgBadge.boss-badge{ background:#ff6155; color:#1a0810; border-color:#1a0810; }
+#dialogueZone.boss-mode #dlgChoices{ max-height:112px; }
+
+.chip-ex{
+  display:inline-block; margin-left:3px; padding:0 3px;
+  font-size:8.5px; font-weight:900; color:#1a0810;
+  background:#ff7a66; border-radius:2px; vertical-align:1px;
+}
+.nb-ex-badge{
+  font-size:10px; font-weight:900; color:#1a0810;
+  background:#ff7a66; border-radius:3px; padding:2px 6px;
+}
+.nb-sec-ex{ color:#ff8a7a; }
+.ex-grid{ display:flex; flex-direction:column; gap:6px; }
+.ex-card{
+  display:flex; align-items:flex-start; gap:9px;
+  padding:9px; border-radius:4px;
+  border:2px solid #ff6155;
+  background:linear-gradient(135deg, rgba(90,15,30,.55), rgba(36,14,44,.9));
+}
+.ex-card.locked{
+  border-style:dashed; border-color:#7a3a44;
+  background:var(--panel2); opacity:.72;
+}
+.ex-icon{
+  flex:0 0 40px; width:40px; height:40px;
+  background:#12070f; border:2px solid #ff8a7a; border-radius:3px;
+  display:flex; align-items:center; justify-content:center;
+  color:#ffb199; font-size:17px; font-weight:900; overflow:hidden;
+}
+.ex-icon canvas{
+  display:block; width:100%; height:100%;
+  image-rendering:pixelated; image-rendering:crisp-edges;
+}
+.ex-info{ min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ex-kind{ font-size:9.5px; font-weight:900; color:#ff8a7a; letter-spacing:.3px; }
+.ex-name{ font-size:13px; font-weight:900; color:#ffe1d6; line-height:1.3; word-break:keep-all; }
+.ex-text{ font-size:11px; line-height:1.45; color:#e6c9c4; word-break:keep-all; overflow-wrap:anywhere; }
+
+@media (max-width: 760px){
+  #bossHud{ top:4px; padding:2px 6px 4px; }
+  .boss-hud-name{ font-size:10px; }
+  .boss-hud-hp{ font-size:9.5px; }
+  #dialogueZone.boss-mode #dlgText{ font-size:13px; line-height:1.42; }
+  #dialogueZone.boss-mode .choice-btn{ font-size:12px; padding:4px 8px; }
+  #dialogueZone.boss-mode #portraitWrap{ flex:0 0 54px; width:54px; height:50px; }
+  #dialogueZone.boss-mode #dlgChoices{ max-height:100px; }
+}

@@ -54,6 +54,14 @@
       <div id="screenFrame">
         <div id="screenWrap">
           <canvas id="game" width="320" height="180" aria-label="에라이 추억 보관실 맵"></canvas>
+          <div id="bossHud" hidden aria-label="최종보스 상태">
+            <div class="boss-hud-top">
+              <span class="boss-hud-name">🔥 [최종보스] 금기의 전 멤버 · 위험이</span>
+              <span class="boss-hud-hp"><b id="bossHpNum">100</b>%</span>
+            </div>
+            <div class="boss-hp-track"><div id="bossHpFill" class="boss-hp-fill"></div></div>
+          </div>
+          <div id="lavaFlash" hidden aria-hidden="true"></div>
           <div id="tags" aria-hidden="true"></div>
           <div id="zoneBanner" aria-hidden="true"></div>
         </div>
@@ -121,6 +129,7 @@
     <div class="modal-head">
       <h2 id="nbTitle">추억 수첩</h2>
       <span class="nb-count" id="nbCount">0 / 10</span>
+      <span class="nb-ex-badge" id="nbExBadge" hidden>EX ✓</span>
       <button class="modal-close" id="btnNbClose" type="button" aria-label="닫기">✕</button>
     </div>
     <p class="nb-desc">멤버들에게 받은 기념품과 스튜디오 곳곳에서 떠올린 기억이 여기에 쌓입니다.</p>
@@ -129,6 +138,8 @@
       <div class="nb-grid" id="nbGifts"></div>
       <h3 class="nb-sec">에피소드 추억 <small id="nbMemCount">0/5</small></h3>
       <div class="nb-grid" id="nbMemories"></div>
+      <h3 class="nb-sec nb-sec-ex">히든 기록 <small>EX</small></h3>
+      <div class="ex-grid" id="nbEx"></div>
     </div>
   </div>
 </div>
@@ -149,6 +160,7 @@
         <li><b>닫기</b><span>Esc</span></li>
       </ul>
       <p class="help-tip">스튜디오에는 멤버 5명과 추억 오브젝트 5곳이 있어요. 멤버 모두에게 말을 걸면 편집실(오른쪽 아래)의 마지막 모니터가 열립니다.</p>
+      <p class="help-tip">소문으로는 토론실(오른쪽 위) 벽 어딘가에 붉은 흑요석 균열이 숨어 있다고 해요… 조사해 보면 금단의 궁궐이 열린다는군요.</p>
       <p class="help-tip">진행 상황은 이 브라우저에 자동 저장돼요.</p>
     </div>
     <div class="help-actions">
