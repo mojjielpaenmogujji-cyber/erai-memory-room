@@ -37,7 +37,11 @@ const PAL = {
   // 공식 디자인 고증용 추가 색
   '0': '#2b3fa0', '1': '#3f58c4',
   '3': '#ffd9e8', '5': '#e3e7f3', '6': '#ecc090',
-  '8': '#ffcfd6', '9': '#dfe4f2', '!': '#fafbff'
+  '8': '#ffcfd6', '9': '#dfe4f2', '!': '#fafbff',
+  // 위험이 실제 썸네일 고증 색 (라벤더 그레이 트윈테일 · 황금 미니 금관 · 보라 눈 · 네이비 상의)
+  'e': '#A392AE', 'd': '#7D6D89', 'j': '#5C4E68', 'l': '#c9bfd4',
+  'i': '#F7C948', 'm': '#D97706', 'v': '#A855F7', 'w': '#7E22CE',
+  't': '#1E293B', 'u': '#283552'
 };
 
 /* ---------------- 캔버스 유틸 ---------------- */
@@ -480,65 +484,68 @@ const CHAR_SRC = {
       "...k!!!!!!!!k..."
     ]
   },
-  // [최종보스] 위험이: 낭만숟가락과 닮은 연분홍 머리에 검은 여제(女帝) 예복 + 금관 + 붉은 눈빛
+  // [최종보스] 위험이: 실제 유튜브 썸네일 고증 — 연보라빛 회갈색(라벤더 그레이) 긴 트윈테일 + 이마 가운데 갈라진 앞머리
+  // + 머리 한쪽(캐릭터 기준 오른쪽 위)에 비스듬히 얹힌 작은 황금 왕관 + 선명한 보라색 눈 + 진한 네이비 긴팔 상의
   wihum: {
-    pants: 'K', shoe: 'r',
+    pants: 't', shoe: 'k',
     down: [
-      "..Y..Y..Y..Y....",
-      "..YYYYYRRYYYYY..",
-      "..KKKKKRRKKKKK..",
-      "..333333333333..",
-      ".33333333333333.",
-      ".3333SSSSSS3333.",
-      ".33pSRRSSRRSp33.",
-      ".33pSSSSSSSSp33.",
-      ".33pSSkkkkSSp33.",
-      ".333pkkkkkkp333.",
-      ".33kKKKKKKKKk33.",
-      ".33kKKRYYRKKk33.",
-      ".33kKKKRRKKKk33.",
-      ".3pkKKKKKKKKkp3.",
-      ".3pkRRKKKKKKkp3.",
-      "..pkRRRRRRRRkp.."
+      "i.i.i...........",
+      "imimillllll.....",
+      ".mmYmmllleeeed..",
+      "leellleSSeeldded",
+      "eedlleSSSSeeedej",
+      "lejeSSSSSSSSSdej",
+      "eejeSSSSSSSSSdej",
+      "lejeSKKSSSSKKdej",
+      "eejeSwvSSSSvwdej",
+      "eejdSSSkkkSSSdej",
+      "ddjdSSSSSSSSSdej",
+      ".ejtuuuuttuuutj.",
+      ".ejuttuttttutDj.",
+      ".jjuttttttttDDd.",
+      "...ttttuutttDD..",
+      "...tDttttttDDD.."
     ],
     up: [
-      "..Y..Y..Y..Y....",
-      "..YYYYYRRYYYYY..",
-      "..KKKKKRRKKKKK..",
-      "..333333333333..",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".33333333333333.",
-      ".3p3333333333p3.",
-      ".3pkKKKKKKKKkp3.",
-      "..pkRRRRRRRRkp.."
+      "...........i.i.i",
+      ".....llllllimimi",
+      "...lllllleeemmYm",
+      "leellleeeeeddded",
+      "eedlleeeeeeeedej",
+      "lejleedeeeeeddej",
+      "eejleedeeeeeddej",
+      "lejleedeeeeeddej",
+      "eejleeeeeeeeddej",
+      "eejdleeeeeeeddej",
+      "ddjddeeeeeeeejej",
+      ".ejtuuuuttuuutj.",
+      ".ejuttuttttutDj.",
+      ".jjuttttttttDDd.",
+      "...ttttuutttDD..",
+      "...tDttttttDDD.."
     ],
     right: [
-      "..Y..Y..Y..Y....",
-      "..YYYYYRRYYYYY..",
-      "..KKKKKRRKKKKK..",
-      "..333333333333..",
-      ".333333SSSSSS33.",
-      ".333SSSSSSSSS33.",
-      ".333SSSSSSRRSS3.",
-      ".333SSSSSSkkSS3.",
-      ".333KKKKKKKKK33.",
-      ".333kkkkkkkkk33.",
-      ".333kKKKKKKKK33.",
-      ".333kKKRYYRKK33.",
-      ".333kKKKRRKKK33.",
-      ".333kKKKKKKKK33.",
-      ".333kRRKKKKKK33.",
-      "..3pkRRRRRRRkp.."
+      ".....i.i.i......",
+      "....limimil.....",
+      "..llllmmYmmeed..",
+      "lellleeeeSeeld..",
+      "eeleeeeeeSSSed..",
+      "leleeeeeeSSSSS..",
+      "eeleeeeeeSKKSS..",
+      "ledeeeeeeSvvSS..",
+      "eedeeeeeeSSSSS..",
+      "eeddeeeeeeSkkS..",
+      "ddjddeeeSSSSS...",
+      ".ejttuuuutttt...",
+      ".ejuttuuuutttD..",
+      ".jjutttttttttD..",
+      "...ttttuuutttD..",
+      "...tDtuttttDD..."
     ]
   }
 };
+// 별칭: 문서·검증에서 wihumi 이름으로도 접근 가능
+CHAR_SRC.wihumi = CHAR_SRC.wihum;
 
 /* 걷기 다리 (16x4). p=바지, q=신발 */
 const LEGS = {
@@ -706,27 +713,29 @@ const PORTRAIT_SRC = {
     "..aa!!kaak!!aa..",
     "...k!!!!!!!!k..."
   ],
+  // 위험이 대화 초상화: 라벤더 그레이 트윈테일 + 비스듬한 미니 금관 + 보라 눈(도도·시니컬) + 네이비 상의
   wihum: [
-    "...Y..Y..Y..Y...",
-    "..YYYYYRRYYYYY..",
-    "..KKKKKRRKKKKK..",
-    "..333333333333..",
-    ".33333333333333.",
-    ".33333333333333.",
-    ".33KRRSSSSRRK33.",
-    ".33KRRSSSSRRK33.",
-    ".33SSSSSSSSSS33.",
-    ".33SSSkkkkkkS33.",
-    ".33kkKKKKKKkk33.",
-    ".3RRKKYYYYKKRR3.",
-    ".RRKKKKRRKKKKRR.",
-    ".RRKKKKRRKKKKRR.",
-    ".kKKKKKKKKKKKKk.",
-    "..kKRRRRRRRRKk.."
+    "i.i.i...........",
+    "imimillllllll...",
+    ".mmYmmlllllllld.",
+    "leeeelllleeeeddd",
+    "leeeSSSSSSeeeddd",
+    "leeeSSSSSSSSeddd",
+    "jeeSSSwwvSSwwSed",
+    "jeeSSSvvwSSvwSed",
+    "jeeSSSSSSSSSSSdd",
+    "jdSSSSSkkkSSSSdd",
+    "jdSSSSSSSSSSSSdd",
+    "jjdSSSSSSSSSSddj",
+    "jttttSSSSSttttjj",
+    "jtuuttttttttttdj",
+    "jtuuuuuuuuuuuudj",
+    "jtuuttttttttttud"
   ]
 };
 const PORTRAIT = {};
 for (const [id, rows] of Object.entries(PORTRAIT_SRC)) PORTRAIT[id] = buildSprite(rows);
+PORTRAIT.wihumi = PORTRAIT.wihum;
 
 
 /* ============================================================
@@ -1244,6 +1253,37 @@ function buildFurniture() {
     return c;
   })();
 
+  // 쫀심토론 미니 챌린지 단상 (거실) 22x28
+  F.miniquiz = (() => {
+    const c = makeCanvas(22, 28), g = c.getContext('2d');
+    // 받침대·몸통
+    px(g, 3, 14, 16, 12, '#1a1420');
+    px(g, 4, 15, 14, 9, '#7a4f2a');
+    px(g, 4, 15, 14, 2, '#a06a3a');
+    px(g, 4, 22, 14, 2, '#3d2512');
+    px(g, 15, 19, 2, 2, '#ffd447');
+    // 기울어진 스탠드 보드 + 서류
+    px(g, 2, 3, 18, 12, '#1a1420');
+    px(g, 3, 4, 16, 9, '#f4ead2');
+    px(g, 4, 5, 14, 7, '#fff7e8');
+    // 금빛 별 토큰
+    const star = [
+      "...Y...",
+      "..YYY..",
+      "YYYYYYY",
+      ".YYYYY.",
+      "..YYY..",
+      ".YY.YY.",
+      ".Y...Y."
+    ];
+    for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) if (star[j][i] === 'Y') px(g, 4 + i, 5 + j, 1, 1, '#ffd447');
+    // 작은 마이크
+    px(g, 13, 5, 3, 4, '#e0454d'); px(g, 14, 4, 1, 1, '#9a2b33'); px(g, 14, 9, 1, 4, '#9aa1b5');
+    // 다리
+    px(g, 5, 26, 3, 2, '#1a1420'); px(g, 14, 26, 3, 2, '#1a1420');
+    return c;
+  })();
+
   return F;
 }
 const FURN = buildFurniture();
@@ -1362,6 +1402,25 @@ function buildPalaceFurniture() {
     px(g, 6, 9, 6, 1, '#a08a6a'); px(g, 6, 11, 3, 1, '#a08a6a');
     px(g, 5, 3, 8, 1, '#ffd447');
     px(g, 9, 13, 1, 3, '#c9301f');
+    return c;
+  })();
+
+  // 아바라 제단 (봉인 스위치 2) 20x26
+  F.altar = (() => {
+    const c = makeCanvas(20, 26), g = c.getContext('2d');
+    px(g, 2, 14, 16, 11, '#0b0714');
+    px(g, 3, 15, 14, 9, '#2a2238');
+    px(g, 3, 15, 14, 1, '#41355a');
+    px(g, 4, 24, 12, 1, '#1a1426');
+    px(g, 5, 20, 10, 1, '#8a2a4c');
+    px(g, 9, 18, 2, 5, '#c9301f');
+    // 아바라 컵 (연분홍 + 흰 뚜껑 + 빨대)
+    px(g, 6, 6, 8, 8, '#FCB5ED');
+    px(g, 7, 5, 6, 1, '#ffd9f6');
+    px(g, 8, 3, 4, 2, '#fff1f7');
+    px(g, 12, 2, 2, 5, '#c96bb0');
+    px(g, 7, 9, 6, 1, '#c96bb0');
+    px(g, 9, 11, 2, 2, '#fff1f7');
     return c;
   })();
 
@@ -1514,23 +1573,15 @@ function buildMapCanvas() {
    #:흑요석 벽  F:흑요석 바닥  D:옥좌 단상  C:붉은 카펫  L:용암 해자
    ============================================================ */
 function buildPalaceMap() {
-  const grid = Array.from({ length: MAP_H }, () => Array(MAP_W).fill('#'));
-  for (let y = 1; y <= 20; y++) for (let x = 1; x <= 34; x++) grid[y][x] = 'F';
-  // 옥좌 단상
-  for (let y = 1; y <= 4; y++) for (let x = 12; x <= 23; x++) grid[y][x] = 'D';
-  // 중앙 붉은 카펫 (단상 앞 카펫 다리 포함)
-  for (let y = 5; y <= 20; y++) for (let x = 16; x <= 19; x++) grid[y][x] = 'C';
-  // 단상 앞을 가로지르는 용암 해자 (중앙 카펫 다리로만 통과)
-  for (let x = 2; x <= 15; x++) grid[5][x] = 'L';
-  for (let x = 20; x <= 33; x++) grid[5][x] = 'L';
-  // 중앙 회랑 양옆 용암 해자 (가운데 화면에서도 보이게)
-  for (let y = 6; y <= 20; y++) for (let x = 10; x <= 11; x++) grid[y][x] = 'L';
-  for (let y = 6; y <= 20; y++) for (let x = 24; x <= 25; x++) grid[y][x] = 'L';
-  // 해자 너머 단서 구역으로 가는 돌다리 (좌우 각각 2타일)
-  for (const y of [13, 14]) { grid[y][10] = 'F'; grid[y][11] = 'F'; grid[y][24] = 'F'; grid[y][25] = 'F'; }
-  // 바깥쪽 작은 용암 도랑 장식
-  for (let y = 8; y <= 16; y++) { grid[y][3] = 'L'; grid[y][4] = 'L'; grid[y][31] = 'L'; grid[y][32] = 'L'; }
-  return grid;
+  // 2구역 [금단의 궁궐 · 위험의 어전] — 웅장한 옥좌 홀
+  // 위쪽 단상(D) + 단상 앞 용암 해자(가운데 카펫 다리로만 통과) + 넓은 어전 홀(F) + 좌우 용암 도랑(L)
+  const rows = [];
+  rows.push('#'.repeat(MAP_W));
+  for (let y = 1; y <= 4; y++) rows.push('#'.repeat(12) + 'D'.repeat(12) + '#'.repeat(12));
+  rows.push('#' + 'L'.repeat(15) + 'CCCC' + 'L'.repeat(15) + '#');
+  for (let y = 6; y <= 20; y++) rows.push('#' + 'LL' + 'F'.repeat(13) + 'CCCC' + 'F'.repeat(13) + 'LL' + '#');
+  rows.push('#'.repeat(MAP_W));
+  return rows.map((r) => r.split(''));
 }
 const PALACE_GRID = buildPalaceMap();
 const PALACE_SOLID_TILES = new Set(['#', 'L']);
@@ -1569,12 +1620,11 @@ function tilePalaceFloor(g, x, y, tx, ty) {
   if (h % 13 === 0) px(g, x + 3 + (h % 8), y + 3 + ((h >> 3) % 8), 1, 1, '#8a2a4c');
   px(g, x + 2, y + 2, 1, 1, '#2a1c40');
 }
-function tilePalaceCarpet(g, x, y, tx, ty) {
+function tilePalaceCarpet(g, x, y, tx, ty, G = PALACE_GRID) {
   px(g, x, y, 16, 16, '#6d1226');
   px(g, x, y, 16, 1, 'rgba(0,0,0,0.18)');
   px(g, x + 7, y + 7, 2, 2, '#8f1d34');
   if ((tx + ty) % 2 === 0) px(g, x + 3, y + 3, 2, 2, '#5a0e20');
-  const G = PALACE_GRID;
   const gold = '#d9a441', gold2 = '#8a5f1f';
   if (G[ty]?.[tx - 1] !== 'C') { px(g, x, y, 3, 16, gold); px(g, x + 3, y, 1, 16, gold2); }
   if (G[ty]?.[tx + 1] !== 'C') { px(g, x + 13, y, 3, 16, gold); px(g, x + 12, y, 1, 16, gold2); }
@@ -1585,10 +1635,9 @@ function tilePalaceCarpet(g, x, y, tx, ty) {
     px(g, x + 6, y + 7, 4, 2, '#8a1a2f');
   }
 }
-function tilePalaceDais(g, x, y, tx, ty) {
+function tilePalaceDais(g, x, y, tx, ty, G = PALACE_GRID) {
   px(g, x, y, 16, 16, '#241330');
   px(g, x, y, 16, 1, '#3a1f4c'); px(g, x, y + 15, 16, 1, '#120a1c');
-  const G = PALACE_GRID;
   if (G[ty - 1]?.[tx] !== 'D') { px(g, x, y, 16, 2, '#d9a441'); px(g, x, y + 2, 16, 1, '#6d1f3c'); }
   if (G[ty + 1]?.[tx] !== 'D') { px(g, x, y + 14, 16, 2, '#d9a441'); px(g, x, y + 13, 16, 1, '#3a1f4c'); }
   if (G[ty]?.[tx - 1] !== 'D') { px(g, x, y, 2, 16, '#d9a441'); }
@@ -1616,6 +1665,51 @@ function buildPalaceMapCanvas() {
     else if (ch === 'F') tilePalaceFloor(g, x, y, tx, ty);
     else if (ch === 'D') tilePalaceDais(g, x, y, tx, ty);
     else if (ch === 'C') tilePalaceCarpet(g, x, y, tx, ty);
+    else if (ch === 'L') tilePalaceLava(g, x, y, tx, ty);
+  }
+}
+
+/* ============================================================
+   1구역: 금단의 궁궐 · 용암 회랑 (36 x 22 타일)
+   #:흑요석 벽  F:흑요석 바닥  C:붉은 카펫  B:용암 위 돌다리  L:용암  G:어전 대문
+   ============================================================ */
+function tilePalaceBridge(g, x, y, tx, ty) {
+  px(g, x, y, 16, 16, '#2b1c3a');
+  px(g, x, y, 16, 2, '#d9a441'); px(g, x, y + 2, 16, 1, '#6d1f3c');
+  px(g, x, y + 14, 16, 2, '#d9a441'); px(g, x, y + 13, 16, 1, '#3a1f4c');
+  px(g, x + 2, y + 3, 1, 12, '#1a1026'); px(g, x + 7, y + 3, 1, 12, '#1a1026'); px(g, x + 12, y + 3, 1, 12, '#1a1026');
+  px(g, x + 4, y + 6, 4, 1, '#41285a'); px(g, x + 9, y + 9, 4, 1, '#41285a');
+  if (hash2(tx, ty) % 3 === 0) px(g, x + 5, y + 10, 2, 1, '#8a2a4c');
+}
+function buildCorridorMapRows() {
+  const rows = [];
+  const line = (ch) => ch.repeat(MAP_W);
+  rows.push(line('#'));
+  rows.push('#################GG#################');
+  rows.push('#################GG#################');
+  rows.push('############FFFFCCCCFFFF############');
+  for (let y = 4; y <= 19; y++) {
+    const bridge = (y === 8 || y === 9 || y === 15 || y === 16) ? 'B' : 'L';
+    rows.push('#' + 'FFFFFF' + bridge.repeat(5) + 'FFFF' + 'CCCC' + 'FFFF' + bridge.repeat(5) + 'FFFFFF' + '#');
+  }
+  rows.push('############FFFFCCCCFFFF############');
+  rows.push(line('#'));
+  return rows.map((r) => r.split(''));
+}
+const CORRIDOR_GRID = buildCorridorMapRows();
+const CORRIDOR_SOLID_TILES = new Set(['#', 'L']);
+
+let corridorMapCanvas = null;
+function buildCorridorMapCanvas() {
+  corridorMapCanvas = makeCanvas(MAP_PX_W, MAP_PX_H);
+  const g = corridorMapCanvas.getContext('2d');
+  for (let ty = 0; ty < MAP_H; ty++) for (let tx = 0; tx < MAP_W; tx++) {
+    const ch = CORRIDOR_GRID[ty][tx];
+    const x = tx * TILE, y = ty * TILE;
+    if (ch === '#' || ch === 'G') tilePalaceWall(g, x, y, tx, ty);
+    else if (ch === 'F') tilePalaceFloor(g, x, y, tx, ty);
+    else if (ch === 'C') tilePalaceCarpet(g, x, y, tx, ty, CORRIDOR_GRID);
+    else if (ch === 'B') tilePalaceBridge(g, x, y, tx, ty);
     else if (ch === 'L') tilePalaceLava(g, x, y, tx, ty);
   }
 }
@@ -1806,8 +1900,8 @@ const MEMORY_IDS = ['o_mic', 'o_debate', 'o_photo', 'o_pc', 'o_monitor'];
 const EX_ITEMS = {
   ex_wihum: {
     kind: '히든 기록', name: 'EX. 잊혀진 최종보스 · 위험이', icon: 'i_boss',
-    hint: '토론실 벽의 수상한 흑요석 균열… 뜨거운 용암 냄새가 새어 나온다.',
-    desc: '금단의 궁궐 어전에서 마주한 전 멤버. 매운맛 입담, 애니재판 3전 3승, 그리고 아바라의 진실. …낭만숟가락과는 ‘절대’ 다른 사람이라고 한다.'
+    hint: '토론실 벽의 수상한 흑요석 균열… 뜨거운 용암 냄새가 새어 나온다. (용암 회랑 → 위험의 어전)',
+    desc: '금단의 궁궐 어전에서 마주한 전 멤버. 라벤더빛 트윈테일과 미니 금관, 매운맛 입담, 애니재판 3전 3승, 그리고 아바라의 진실. …낭만숟가락과는 ‘절대’ 다른 사람이라고 한다. 보상: 위험이의 미니 금관 코스튬'
   }
 };
 function getItemDef(id) { return ITEMS[id] || EX_ITEMS[id] || null; }
@@ -1895,12 +1989,12 @@ const INTRO_SCRIPT = [
    히든 이스터에그: 금단의 궁궐 — 위험의 어전
    ============================================================ */
 const CRACK_SCRIPT = [
-  { who: 'narr', text: '흑요석 벽에 난 붉은 균열. 뜨거운 용암 냄새와 매운맛 기운이 새어 나온다…' },
+  { who: 'narr', text: '흑요석 벽에 난 붉은 균열. 뜨거운 용암 냄새와 매운맛 기운이 새어 나온다… 붉은 포탈 입자가 이글거리며 솟아오른다.' },
   { who: 'narr', text: '금기된 궁궐로 들어가시겠습니까?', choice: [
     { label: '들어간다 — 금단의 궁궐로', then: [
-      { do: switchToPalace },
-      { who: 'narr', text: '눈을 감았다 뜨니, 발밑의 흑요석이 붉게 빛난다. 공기가 뜨겁다… 여기가 금단의 궁궐, 위험의 어전이다.' },
-      { who: 'narr', text: '가운데 붉은 카펫을 따라 옥좌로 걸어가 보자. 양옆의 용암 해자와 촛불이 길을 비춘다.' }
+      { do: switchToCorridor },
+      { who: 'narr', text: '눈을 감았다 뜨니, 발밑의 흑요석이 붉게 빛난다. 공기가 뜨겁다… 여기가 금단의 궁궐, 1구역 용암 회랑이다.' },
+      { who: 'narr', text: '양옆으로 용암이 흐르는 다리를 건너 석판을 읽고, 봉인 스위치 2개(붉은 화로 · 아바라 제단)를 작동시켜 북쪽 어전 대문을 열자.' }
     ]},
     { label: '아직 안 된다 — 돌아간다', then: [
       { who: 'narr', text: '…아직 준비가 안 됐다면 돌아가자. 균열은 여기 그대로 남아 있다.' }
@@ -1912,9 +2006,9 @@ const PALACE_TABLETS = {
   tomb: {
     id: 'ptomb', name: '마크 세계의 무덤 석판',
     script: [
-      { who: 'narr', text: '금단의 궁궐 입구에 세워진 작은 석판. ‘여기, 마인크래프트 세계에서 용암에 빠져 잠든 위험이가 잠들어 있다. 아이스 바닐라 라떼 한 잔을 바치다.’' },
+      { who: 'narr', text: '금단의 궁궐 회랑에 세워진 작은 석판. ‘여기, 마인크래프트 세계에서 용암에 빠져 잠든 위험이가 잠들어 있다. 아이스 바닐라 라떼 한 잔을 바치다.’' },
       { who: 'narr', text: '_ 트렌드 서바이벌에서 ‘아바라’의 뜻을 맞히지 못해 꼴찌를 한 위험이는 그날 용암 속으로 사라졌다. 멤버들은 마크 세계에 무덤을 만들고 장례식을 치러 주었다.' },
-      { who: 'wihum', text: '…그 장례식, 나는 아직도 기억한다. 다들 눈물을 흘리더군. 특히 그 분홍 머리가 제일 많이 울었지.' }
+      { who: 'wihum', text: '…그 장례식, 나는 아직도 기억한다. 다들 눈물을 흘리더군. 특히 그 연분홍 머리가 제일 많이 울었지. …아하~? 내가 그리도 보고 싶었나.' }
     ],
     again: '마크 세계의 무덤 석판. ‘아이스 바닐라 라떼 한 잔을 바치다.’'
   },
@@ -1922,52 +2016,121 @@ const PALACE_TABLETS = {
     id: 'preceipt', name: '아바라 영수증 단상',
     script: [
       { who: 'narr', text: '작은 단상 위에 바람에 흔들리는 영수증 한 장이 놓여 있다.' },
-      { who: 'narr', text: '_ 영수증: ‘아이스 바닐라 라떼 ×1 … 주문 실패 — 이름을 몰라 그냥 아바라라고 불렀음.’' },
-      { who: 'narr', text: '_ 영수증 뒷면에 누군가 적어 둔 글씨: 「아바라 한 잔 하겠습니다」. …처음에 그 분홍 머리가 했던 리액션과 똑같다.' }
+      { who: 'narr', text: '_ 영수증: ‘아이스 바닐라 라떼 ×1 … 주문 실패 — 이름을 몰라 그냥 아바라라고 불렀다.’' },
+      { who: 'narr', text: '_ 영수증 뒷면에 누군가 적어 둔 글씨: 「아바라 한 잔 하겠습니다」. …처음에 그 연분홍 머리가 했던 리액션과 똑같다.' }
     ],
-    again: '아바라 영수증 단상. ‘주문 실패 — 이름을 몰라 그냥 아바라라고 불렀음.’'
+    again: '아바라 영수증 단상. ‘주문 실패 — 이름을 몰라 그냥 아바라라고 불렀다.’'
   }
 };
 
-function buildBossScript() {
-  const victoryBeats = [
-    { do: () => { setBossHp(0); bossRound = 4; state.flags.bossDefeated = true; Sound.bossDefeat(); showToast('👑 최종보스 격파! 금기의 어전이 조용해졌다.'); } },
+/* ============================================================
+   스튜디오 추가 상호작용: 쫀심토론 미니 챌린지 (추억 카운트 10/10과 별개)
+   ============================================================ */
+const MINI_QUIZ_QUESTIONS = [
+  {
+    q: '쫀심토론 미니 챌린지 1번! ‘에라이’라는 이름은 어디에서 따왔을까?',
+    choices: [
+      { ok: true, label: '에라이 해결단의 “에라이~ 모르겠다”', say: '정답! 우고가 지은 이름, 막장 토론 ‘에라이 해결단’에서 따왔지~ 아하~?' },
+      { ok: false, label: '필리핀어로 ‘웃긴 사람들’', say: '땡! 그런 뜻은 없었어. 다시 골라 봐~' },
+      { ok: false, label: '멤버 다섯 명의 이름 첫 글자', say: '땡! 이니셜이 아니라 ‘에라이~ 모르겠다’에서 나온 이름이야.' }
+    ]
+  },
+  {
+    q: '쫀심토론 미니 챌린지 2번! ‘검은 별 3개’를 받고도 공포게임 ‘더 하우스’를 해내고 돌아온 멤버는?',
+    choices: [
+      { ok: true, label: '팔칠', say: '정답! 검은 별 3개는 팔칠뿐. ‘더 하우스’를 해내고 다시 돌아왔지~' },
+      { ok: false, label: '우고', say: '땡! 우고는 0개였지. 다시 골라 봐~' },
+      { ok: false, label: '낭만숟가락', say: '땡! 숟가락은 2개에서 멈췄어. 다시 골라 봐~' }
+    ]
+  },
+  {
+    q: '쫀심토론 미니 챌린지 3번! 이하얀을 유일하게 ‘형’이라고 부르는 멤버는?',
+    choices: [
+      { ok: true, label: '하야테', say: '정답! 이하얀은 하야테만 ‘형’이라고 불러~ 아하~, 쫀심 완벽하다!' },
+      { ok: false, label: '우고', say: '땡! 우고는 ‘소시오패스’지. 다시 골라 봐~' },
+      { ok: false, label: '낭만숟가락', say: '땡! 숟가락은 ‘아빠·딸 케미’로 유명하지. 다시 골라 봐~' }
+    ]
+  }
+];
+
+function buildMiniQuizScript() {
+  const intro = [
+    { who: 'narr', text: '거실 한쪽, ‘쫀심토론 미니 챌린지’ 단상. 금빛 별 토큰과 작은 마이크가 놓여 있다. 세 문제에 도전해 보자!' }
+  ];
+  const outro = [
+    { who: 'narr', text: '쫀심토론 미니 챌린지 완료! …또 도전하고 싶으면 언제든 단상 앞에 서 보자.' }
+  ];
+  const buildQ = (idx) => {
+    const qd = MINI_QUIZ_QUESTIONS[idx];
+    const beat = { who: 'narr', text: qd.q, choice: [] };
+    qd.choices.forEach((ch) => {
+      const then = [
+        { do: () => { Sound.confirm(); showToast(ch.ok ? '⭕ 정답!' : '❌ 땡!'); } },
+        { who: 'narr', text: ch.say }
+      ];
+      if (ch.ok) {
+        if (idx + 1 < MINI_QUIZ_QUESTIONS.length) then.push({ do: () => { pushBeats([buildQ(idx + 1)]); } });
+        else then.push({ do: () => { state.flags.miniQuizWon = true; writeSave(); Sound.bossDefeat(); showToast('🏆 쫀심토론 미니 챌린지 우승! 완벽한 쫀심이다!'); } }, ...outro);
+      } else {
+        then.push({ do: () => { pushBeats([buildQ(idx)]); } });
+      }
+      beat.choice.push({ label: ch.label, then });
+    });
+    return beat;
+  };
+  return intro.concat([buildQ(0)]);
+}
+
+function bossVictoryBeats() {
+  return [
+    { do: () => {
+        setBossHp(0); bossRound = 4; bossPhase = 'victory';
+        state.flags.bossDefeated = true;
+        Sound.bossDefeat(); spawnFireworks(); flashGold();
+        showToast('👑 최종보스 격파! 금단의 어전이 조용해졌다.');
+      } },
     { who: 'wihum', text: '…큭. 큭큭큭… 좋다, 인정하지. 오늘은 내 완패다, 에구.' },
-    { who: 'wihum', text: '하지만 기억해라. 금기된 진실은… 어둠 속에 계속 남아 있을 테니. 아바라 한 잔 마시고 잊어라…' },
+    { who: 'wihum', text: '…아하~? 겨우 꼬마 에구에게 지다니, 염병하네… 하지만 기억해라. 금기된 진실은 어둠 속에 계속 남아 있을 테니. 아바라 한 잔 마시고 잊어라…' },
     { give: 'ex_wihum' },
     { do: returnFromPalace },
-    { who: 'narr', text: '흑요석 균열이 잠기고, 스튜디오의 토론실로 돌아왔다. …벽에는 아무 일 없었다는 듯 붉은 균열만 남아 있다.' }
+    { who: 'narr', text: '흑요석 균열이 잠기고, 스튜디오의 토론실로 돌아왔다. …벽에는 아무 일 없었다는 듯 붉은 균열만 남아 있다.' },
+    { who: 'narr', text: '그리고 손안에 ‘위험이의 미니 금관’이 쏙 들어왔다! 상단의 👑 버튼이나 수첩 EX 카드에서 에구에게 씌우고 벗길 수 있다.' }
   ];
+}
+
+function bossQuestionScript(round) {
   const q1 = { who: 'wihum', text: '어둠 속의 꼬마 에구여… 내 목숨을 앗아간 금기의 단어 ‘아바라’의 뜻을 아는가?', choice: [] };
   const q2 = { who: 'wihum', text: '애니재판에서 내가 단 한 번도 지지 않았던 승소율은?', choice: [] };
-  const q3 = { who: 'wihum', text: '마지막으로 묻겠다… 나와 그 분홍 머리(낭만숟가락)는 같은 사람인가?', choice: [] };
+  const q3 = { who: 'wihum', text: '마지막으로 묻겠다… 나와 그 연분홍 머리(낭만숟가락)는 같은 사람인가?', choice: [] };
 
   q1.choice = [
     { label: '아이스 바닐라 라떼', then: [
-      { do: () => { bossRound = 2; setBossHp(66); Sound.bossHit(); } },
-      { who: 'wihum', text: '…정답. 큭… 아바라는 아이스 바닐라 라떼. …그 한 잔이 내 목숨을 앗아갈 줄은 몰랐지. 마인크래프트의 용암도 그리 뜨겁더군.' },
-      q2
+      { do: () => bossCorrectHit(2, 66) },
+      { who: 'wihum', text: '…정답. 아하~? 큭… 아바라는 아이스 바닐라 라떼. …그 한 잔이 내 목숨을 앗아갈 줄은 몰랐지. 마인크래프트의 용암도 그리 뜨겁더군.' },
+      { who: 'wihum', text: '하지만 아직 끝이 아니다! 아하~, 방금 답이 제법이군. 그럼 내 반격도 받아 봐라 — 용암 탄막 세례다!' },
+      { do: () => beginDodgeThen(2) }
     ] },
     { label: '아보카도 라떼', then: [
       { do: bossWrongFeedback },
-      { who: 'wihum', text: '…아보카도? 어둠 속의 꼬마 에구여, 장난인가? 용암이 발밑에서 끓어오른다! 다시 묻겠다.' },
+      { who: 'wihum', text: '…아보카도? 염병하네. 어둠 속의 꼬마 에구여, 장난인가? 용암이 발밑에서 끓어오른다! 다시 묻겠다.' },
       q1
     ] },
     { label: '아이스 바닐라 밀크티', then: [
       { do: bossWrongFeedback },
-      { who: 'wihum', text: '…틀렸군. 발밑의 용암이 끓어오른다! 아바라는 아이스 바닐라 라떼다. 다시 묻겠다.' },
+      { who: 'wihum', text: '…틀렸군. 염병하네, 그것도 모르나. 발밑의 용암이 끓어오른다! 아바라는 아이스 바닐라 라떼다. 다시 묻겠다.' },
       q1
     ] }
   ];
   q2.choice = [
     { label: '100% · 3전 3승', then: [
-      { do: () => { bossRound = 3; setBossHp(33); Sound.bossHit(); } },
+      { do: () => bossCorrectHit(3, 33) },
       { who: 'wihum', text: '…그렇다. 3전 3승, 승소율 100%. 나는 애니재판의 아이디어를 냈고, 판사 우고를 제외하면 유일한 무패 검사였다. …기억해 두거라.' },
-      q3
+      { who: 'wihum', text: '아하~, 대단한 꼬마로군. 그럼 이것도 피해 보거라! 지금부터 어전 바닥은 내 무대다!' },
+      { do: () => beginDodgeThen(3) }
     ] },
     { label: '66% · 3전 2승', then: [
       { do: bossWrongFeedback },
-      { who: 'wihum', text: '…틀렸다! 나는 단 한 번도 지지 않았다. 용암이 발등을 태운다! 다시 답해라.' },
+      { who: 'wihum', text: '…틀렸다! 염병하네, 나는 단 한 번도 지지 않았다. 용암이 발등을 태운다! 다시 답해라.' },
       q2
     ] },
     { label: '0% · 3전 3패', then: [
@@ -1978,26 +2141,34 @@ function buildBossScript() {
   ];
   q3.choice = [
     { label: '절대 다른 분입니다 (공식 입장)', then: [
-      { do: () => Sound.bossHit() },
+      { do: () => { Sound.bossHit(); triggerBossHitFx(); } },
       { who: 'wihum', text: '…하. 공식 입장이라. 그렇지, 그렇고 말고. 낭숟은 나와 동일인물이 아니다… 공식적으로는 그렇게 해 두라고. 큭큭큭.' },
-      ...victoryBeats
+      ...bossVictoryBeats()
     ] },
     { label: '혹시… 아부네 치에…?', then: [
-      { do: () => Sound.bossHit() },
-      { who: 'wihum', text: '…!? 그, 그 이름을 어디서…! 큭… 큭큭… 제법인데, 에구. 그 이름은 아무 데서나 꺼내는 게 아니다.' },
-      ...victoryBeats
+      { do: () => { Sound.bossHit(); triggerBossHitFx(); } },
+      { who: 'wihum', text: '…!? 그, 그 이름을 어디서…! 염병하네, 제법인데 에구. 그 이름은 아무 데서나 꺼내는 게 아니다. …큭큭큭, 아하~.' },
+      ...bossVictoryBeats()
     ] },
     { label: '초파리처럼 자연 발생…', then: [
-      { do: () => Sound.bossHit() },
-      { who: 'wihum', text: '…하! 장례식장에서 시체에서 초파리처럼 자연 발생? 그 드립을 여기서 듣게 될 줄이야. …큭큭큭, 좋아. 배짱은 인정하지.' },
-      ...victoryBeats
+      { do: () => { Sound.bossHit(); triggerBossHitFx(); } },
+      { who: 'wihum', text: '…하! 장례식장에서 시체에서 초파리처럼 자연 발생? 그 드립을 여기서 듣게 될 줄이야. …염병하네, 좋아. 배짱은 인정하지.' },
+      ...bossVictoryBeats()
     ] }
   ];
-  return [
-    { who: 'wihum', text: '…어둠 속에서 잠들어 있던 내게 누가 금기의 문을 열었나 했더니, 꼬마 에구구나.' },
-    { who: 'wihum', text: '여기는 금단의 궁궐, 위험의 어전. 나를 부른 대가는… 네가 직접 치르게 될 것이다. 세 번의 물음, 답할 수 있겠나?' },
-    q1
-  ];
+  if (round === 1) {
+    return [
+      { who: 'wihum', text: '…어둠 속에서 잠들어 있던 내게 누가 금기의 문을 열었나 했더니, 꼬마 에구구나.' },
+      { who: 'wihum', text: '여기는 금단의 궁궐, 위험의 어전. 아하~? 감히 나를 깨운 대가는… 네가 직접 치르게 될 것이다. 세 번의 물음, 답할 수 있겠나?' },
+      q1
+    ];
+  }
+  if (round === 2) return [q2];
+  return [q3];
+}
+
+function buildBossScript() {
+  return bossQuestionScript(1);
 }
 
 /* ============================================================
@@ -2062,14 +2233,22 @@ ENTITIES.push({
   ia: { x: 556, y: 100, iw: 16, ih: 24 }
 });
 
-/* ---- 히든 궁궐: 금단의 궁궐 — 위험의 어전 ---- */
-const PALACE_ENTITIES = [];
-function addPalaceDeco(id, x, y, spr, solid, extra = {}) {
+/* 스튜디오 추가 상호작용: 거실의 쫀심토론 미니 챌린지 단상 (추억 카운트/엔딩 조건과 별개) */
+ENTITIES.push({
+  id: 'miniquiz', kind: 'miniquiz', name: '쫀심토론 미니 챌린지',
+  x: 208, y: 316, spr: FURN.miniquiz, promptLabel: '쫀심토론 미니 챌린지 도전',
+  solid: { x: 208 - 9, y: 316 - 10, w: 18, h: 10 },
+  ia: { x: 208, y: 307, iw: 16, ih: 14 }
+});
+
+/* ---- 히든 궁궐 1구역: 금단의 궁궐 · 용암 회랑 ---- */
+const CORRIDOR_ENTITIES = [];
+function addCorridorDeco(id, x, y, spr, solid, extra = {}) {
   const e = { id, kind: 'deco', x, y, spr, ...extra };
   if (solid) e.solid = { x: x + solid.ox, y: y + solid.oy, w: solid.w, h: solid.h };
-  PALACE_ENTITIES.push(e); return e;
+  CORRIDOR_ENTITIES.push(e); return e;
 }
-function addPalaceObject(tabletKey, x, y) {
+function addCorridorTablet(tabletKey, x, y) {
   const data = PALACE_TABLETS[tabletKey];
   const e = {
     id: 'p_' + data.id, kind: 'palaceObj', tabletKey, name: data.name,
@@ -2078,39 +2257,84 @@ function addPalaceObject(tabletKey, x, y) {
     solid: { x: x - 8, y: y - 10, w: 16, h: 10 },
     ia: { x, y: y - 8, iw: 20, ih: 18 }
   };
+  CORRIDOR_ENTITIES.push(e); return e;
+}
+function corridorSwitchesOn() {
+  return (state.flags.switch_brazier ? 1 : 0) + (state.flags.switch_altar ? 1 : 0);
+}
+function isGateOpen() { return !!(state.flags.switch_brazier && state.flags.switch_altar); }
+function initCorridorEntities() {
+  // 봉인 스위치 2개: 왼쪽 플랫폼의 붉은 화로 / 오른쪽 플랫폼의 아바라 제단
+  CORRIDOR_ENTITIES.push({
+    id: 'sw_brazier', kind: 'switch', switchId: 'brazier', name: '붉은 화로',
+    x: 64, y: 232, spr: PFURN.brazier, promptLabel: '붉은 화로 작동',
+    solid: { x: 64 - 5, y: 232 - 8, w: 10, h: 8 },
+    ia: { x: 64, y: 224, iw: 16, ih: 18 }
+  });
+  CORRIDOR_ENTITIES.push({
+    id: 'sw_altar', kind: 'switch', switchId: 'altar', name: '아바라 제단',
+    x: 512, y: 232, spr: PFURN.altar, promptLabel: '아바라 제단 작동',
+    solid: { x: 512 - 8, y: 232 - 10, w: 16, h: 10 },
+    ia: { x: 512, y: 222, iw: 18, ih: 20 }
+  });
+  // 단서 석판 2곳 (마크 세계의 무덤 / 아바라 영수증)
+  addCorridorTablet('tomb', 64, 112);
+  addCorridorTablet('receipt', 512, 112);
+  // 북쪽 어전 대문
+  CORRIDOR_ENTITIES.push({
+    id: 'p_gate', kind: 'gate', name: '어전 대문',
+    x: 288, y: 58, promptLabel: '어전 대문',
+    ia: { x: 288, y: 58, iw: 22, ih: 12 }
+  });
+  // 남쪽 입구의 귀환 포탈
+  CORRIDOR_ENTITIES.push({
+    id: 'p_portal', kind: 'exitcrack', name: '귀환의 흑요석 포탈',
+    x: 288, y: 338, spr: PFURN.exitcrack, promptLabel: '스튜디오로 돌아가기',
+    ia: { x: 288, y: 330, iw: 22, ih: 8 }
+  });
+  // 기둥·화로 장식
+  for (const x of [216, 360]) {
+    addCorridorDeco('cpillar' + x, x, 204, PFURN.pillar, { ox: -6, oy: -12, w: 12, h: 12 });
+  }
+  for (const [x, y] of [[232, 128], [344, 128], [232, 296], [344, 296]]) {
+    addCorridorDeco('cbrazier' + x + '_' + y, x, y, PFURN.brazier, { ox: -5, oy: -8, w: 10, h: 8 }, { flame: true });
+  }
+}
+
+/* ---- 히든 궁궐 2구역: 금단의 궁궐 · 위험의 어전 ---- */
+const PALACE_ENTITIES = [];
+function addPalaceDeco(id, x, y, spr, solid, extra = {}) {
+  const e = { id, kind: 'deco', x, y, spr, ...extra };
+  if (solid) e.solid = { x: x + solid.ox, y: y + solid.oy, w: solid.w, h: solid.h };
   PALACE_ENTITIES.push(e); return e;
 }
 function initPalaceEntities() {
-  // 옥좌 (단상 위)
-  addPalaceDeco('throne', 288, 98, PFURN.throne, { ox: -16, oy: -12, w: 32, h: 12 });
-  // 흑요석 기둥 (바깥쪽 복도 좌우 2쌍)
-  for (const y of [176, 272]) {
-    addPalaceDeco('pillarL' + y, 136, y, PFURN.pillar, { ox: -6, oy: -12, w: 12, h: 12 });
-    addPalaceDeco('pillarR' + y, 440, y, PFURN.pillar, { ox: -6, oy: -12, w: 12, h: 12 });
+  // 옥좌 (단상 앞 붉은 카펫 다리 위)
+  addPalaceDeco('throne', 288, 92, PFURN.throne, { ox: -16, oy: -12, w: 32, h: 12 });
+  // 흑요석 기둥 (어전 홀 네 모서리)
+  for (const [x, y] of [[72, 140], [504, 140], [72, 312], [504, 312]]) {
+    addPalaceDeco('pillar' + x + '_' + y, x, y, PFURN.pillar, { ox: -6, oy: -12, w: 12, h: 12 });
   }
-  // 촛불 화로 (카펫 양옆)
-  for (const y of [152, 216, 280]) {
-    addPalaceDeco('brazierL' + y, 232, y, PFURN.brazier, { ox: -5, oy: -8, w: 10, h: 8 }, { flame: true });
-    addPalaceDeco('brazierR' + y, 344, y, PFURN.brazier, { ox: -5, oy: -8, w: 10, h: 8 }, { flame: true });
+  // 촛불 화로 (홀 네 모서리 안쪽)
+  for (const [x, y] of [[116, 124], [460, 124], [116, 316], [460, 316]]) {
+    addPalaceDeco('brazier' + x + '_' + y, x, y, PFURN.brazier, { ox: -5, oy: -8, w: 10, h: 8 }, { flame: true });
   }
-  // 단서 석판 2곳
-  addPalaceObject('tomb', 104, 180);
-  addPalaceObject('receipt', 472, 180);
-  // 입구의 귀환 균열 (아래쪽 벽)
+  // 입구의 귀환 포탈 (아래쪽 벽)
   PALACE_ENTITIES.push({
-    id: 'p_exit', kind: 'exitcrack', name: '귀환의 흑요석 균열',
-    x: 288, y: 350, spr: PFURN.exitcrack, promptLabel: '스튜디오로 돌아가기',
-    ia: { x: 288, y: 341, iw: 20, ih: 8 }
+    id: 'p_exit', kind: 'exitcrack', name: '귀환의 흑요석 포탈',
+    x: 288, y: 338, spr: PFURN.exitcrack, promptLabel: '스튜디오로 돌아가기',
+    ia: { x: 288, y: 330, iw: 22, ih: 8 }
   });
   // 최종보스 위험이 (옥좌 앞)
   PALACE_ENTITIES.push({
     id: 'boss_wihum', kind: 'boss', name: '위험이', dir: 'down',
-    x: 288, y: 116, spr: CHAR.wihum.frames.down[0],
+    x: 288, y: 124, spr: CHAR.wihum.frames.down[0],
     promptLabel: '최종보스와 대결',
-    solid: { x: 288 - 6, y: 116 - 14, w: 12, h: 14 },
-    ia: { x: 288, y: 110, iw: 22, ih: 24 }
+    solid: { x: 288 - 6, y: 124 - 14, w: 12, h: 14 },
+    ia: { x: 288, y: 118, iw: 22, ih: 24 }
   });
 }
+initCorridorEntities();
 initPalaceEntities();
 
 /* ============================================================
@@ -2164,7 +2388,7 @@ const dom = {};
 ['hudZone', 'chipMembers', 'chipItems', 'btnNotebook', 'btnSound', 'btnHelp',
  'titleScreen', 'titleCanvas', 'btnContinue', 'btnStart', 'btnTitleNotebook',
  'screenBox', 'screenWrap', 'game', 'tags', 'zoneBanner', 'idleBar', 'idleKeys', 'idleObjective',
- 'bossHud', 'bossHpFill', 'bossHpNum', 'lavaFlash',
+ 'bossHud', 'bossHpFill', 'bossHpNum', 'bossHearts', 'bossPhase', 'lavaFlash', 'dodgeHud', 'dodgeFill', 'dodgeTime', 'bossCutin', 'screenFade', 'btnCrown',
  'dialogueZone', 'dialogueBox', 'portraitWrap', 'portrait', 'dlgHead', 'dlgName', 'dlgBadge', 'dlgText', 'dlgChoices', 'dlgNext',
  'endingScreen', 'endingCanvas', 'btnEndingNotebook', 'btnEndingTitle',
  'touchControls', 'touchA', 'touchNotebook',
@@ -2415,7 +2639,20 @@ const Sound = (() => {
     bossEnter() { [196, 147, 110, 82].forEach((f, i) => tone(f, 0.28, 'sawtooth', 0.14, i * 0.11)); },
     bossHit() { tone(330, 0.06, 'square', 0.18); tone(165, 0.16, 'sawtooth', 0.18, 0.05, 82); },
     bossWrong() { tone(110, 0.25, 'sawtooth', 0.22, 0, 60); tone(70, 0.3, 'square', 0.18, 0.05); },
-    bossDefeat() { [392, 523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.16, 'square', 0.18, i * 0.09)); },
+    bossDefeat() { [392, 523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.16, 'square', 0.18, i * 0.09)); this.firework(0.12); this.firework(0.42); this.firework(0.72); },
+    // ---- 탄막 회피 액션 / 봉인 스위치 / 금관 코스튬 효과음 ----
+    danger() { tone(880, 0.04, 'square', 0.07); tone(660, 0.05, 'square', 0.06, 0.06); },
+    shoot() { tone(560, 0.05, 'square', 0.09, 0, 300); },
+    splash() { tone(170, 0.2, 'sawtooth', 0.14, 0, 60); tone(90, 0.22, 'square', 0.1, 0.03); },
+    playerHit() { tone(260, 0.07, 'square', 0.2); tone(130, 0.24, 'sawtooth', 0.22, 0.05, 55); },
+    dodgeStart() { [440, 392, 330].forEach((f, i) => tone(f, 0.09, 'sawtooth', 0.15, i * 0.06)); },
+    dodgeClear() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.09, 'triangle', 0.18, i * 0.06)); },
+    slash() { tone(720, 0.04, 'square', 0.16, 0, 240); tone(980, 0.05, 'triangle', 0.12, 0.03); },
+    switchOn() { [392, 523, 659, 784].forEach((f, i) => tone(f, 0.12, 'triangle', 0.2, i * 0.07)); },
+    gateOpen() { [131, 196, 262, 392, 523].forEach((f, i) => tone(f, 0.24, 'sawtooth', 0.13, i * 0.1)); this.firework(0.5); },
+    crown() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.08, 'triangle', 0.15, i * 0.05)); },
+    heal() { [660, 784, 990].forEach((f, i) => tone(f, 0.09, 'triangle', 0.15, i * 0.055)); },
+    firework(delay = 0) { const c = ensure(); if (!c) return; const t0 = c.currentTime + delay; for (let i = 0; i < 4; i++) toneAt(520 + Math.random() * 680, t0 + i * 0.035, 0.14, 'triangle', 0.11); toneAt(110, t0, 0.2, 'sawtooth', 0.08, 50); },
     startBgm, stopBgm,
     bgmInfo() { return { track: bgmTrack, enabled, active: !!bgmTimer, step: bgmStep, notes: bgmNotes, ctxState: ctx ? ctx.state : null }; }
   };
@@ -2425,7 +2662,7 @@ const Sound = (() => {
    게임 상태 · 루프 변수
    ============================================================ */
 let mode = 'title';               // title | play | ending
-let world = 'studio';             // studio | palace
+let world = 'studio';             // studio | corridor | palace
 let modalOpen = null;             // null | 'notebook' | 'help'
 let dlgActive = false;
 let frames = [];                  // [{arr, i}]
@@ -2445,11 +2682,27 @@ let shakeTimer = 0, flashTimer = 0;
 let ugoStatusIdx = 0, ugoStatusT = 0;
 const UGO_STATUS = ['ㅇㅇ', '...', '열정'];
 
+/* ---- 하이브리드 보스전: 하트 HP + 실시간 탄막 회피 + 연출 파티클 ---- */
+const MAX_HEARTS = 5;
+let playerHearts = MAX_HEARTS;
+let bossPhase = 'idle';           // idle | quiz | dodge | victory
+let bossHitT = 0;                 // 보스 피격 점멸·넉백 타이머
+let goldFlashT = 0;               // 보스 격파 금빛 플래시
+let bossCutinTimer = 0;
+const dodge = {
+  active: false, t: 0, dur: 4.5, invuln: 0,
+  bullets: [], warnings: [], splashes: [], sparks: [],
+  waveT: 0, wave: 0, nextRound: 0, hits: 0, muzzleT: 0,
+  arena: { x0: 58, y0: 102, x1: 518, y1: 330 }
+};
+const FX = { dust: [], fireworks: [], sparks: [] };
+
 let titleBg = null, endingBg = null;
 let titleCtx = null, endingCtx = null, playCtx = null;
 
 buildMapCanvas();
 buildPalaceMapCanvas();
+buildCorridorMapCanvas();
 playCtx = dom.game.getContext('2d');
 titleCtx = dom.titleCanvas.getContext('2d');
 endingCtx = dom.endingCanvas.getContext('2d');
@@ -2597,7 +2850,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (code === 'Tab' || code === 'KeyI') {
     e.preventDefault();
-    if (!dlgActive) openNotebook();
+    if (!dlgActive && !dodge.active) openNotebook();
     return;
   }
   if (code === 'Escape') {
@@ -2650,7 +2903,7 @@ function bindTouchControls() {
   aBtn.addEventListener('pointerleave', aUp);
   aBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  dom.touchNotebook.addEventListener('click', (e) => { e.preventDefault(); e.currentTarget.blur(); if (!dlgActive) openNotebook(); });
+  dom.touchNotebook.addEventListener('click', (e) => { e.preventDefault(); e.currentTarget.blur(); if (!dlgActive && !dodge.active) openNotebook(); });
   dom.touchNotebook.addEventListener('pointerdown', (e) => e.preventDefault());
 }
 function bindClick(el, fn) {
@@ -2660,12 +2913,26 @@ function bindClick(el, fn) {
 /* ============================================================
    이동 · 충돌 · 상호작용
    ============================================================ */
-function activeGrid() { return world === 'palace' ? PALACE_GRID : GRID; }
-function activeEntities() { return world === 'palace' ? PALACE_ENTITIES : ENTITIES; }
+function activeGrid() {
+  if (world === 'corridor') return CORRIDOR_GRID;
+  if (world === 'palace') return PALACE_GRID;
+  return GRID;
+}
+function activeEntities() {
+  if (world === 'corridor') return CORRIDOR_ENTITIES;
+  if (world === 'palace') return PALACE_ENTITIES;
+  return ENTITIES;
+}
 function isSolidTile(tx, ty) {
   if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
   const grid = activeGrid();
-  return world === 'palace' ? PALACE_SOLID_TILES.has(grid[ty][tx]) : SOLID_TILES.has(grid[ty][tx]);
+  if (world === 'corridor') {
+    const ch = grid[ty][tx];
+    if (ch === 'G') return !isGateOpen();
+    return CORRIDOR_SOLID_TILES.has(ch);
+  }
+  if (world === 'palace') return PALACE_SOLID_TILES.has(grid[ty][tx]);
+  return SOLID_TILES.has(grid[ty][tx]);
 }
 function canStand(x, y) {
   const l = x - 5, r = x + 5, t = y - 8, b = y;
@@ -2704,7 +2971,7 @@ function computeTarget() {
     [cx + dx * 14, cy + dy * 14]
   ];
   let best = null, bestD = Infinity;
-  const INTERACTIVE = { member: 1, object: 1, crack: 1, boss: 1, palaceObj: 1, exitcrack: 1 };
+  const INTERACTIVE = { member: 1, object: 1, crack: 1, boss: 1, palaceObj: 1, exitcrack: 1, switch: 1, gate: 1, miniquiz: 1 };
   for (const e of activeEntities()) {
     if (!INTERACTIVE[e.kind] || !e.ia) continue;
     const r = e.ia;
@@ -2733,6 +3000,7 @@ function updatePlayer(dt) {
         player.walkT = 0;
         player.frame ^= 1;
         player.stepCount++;
+        spawnDust(player.x, player.y, 2);
         if (player.stepCount % 2 === 0) Sound.step(player.stepCount % 4 === 0 ? 1 : 0);
       }
     } else {
@@ -2753,7 +3021,7 @@ function speakerInfo(who, itemId) {
     const label = it.kind === '기념품' ? '기념품 획득' : (it.kind === '히든 기록' ? '히든 기록 해금' : '추억 기록');
     return { name: label, color: '#ffd447' };
   }
-  if (who === 'wihum') return { name: '위험이', color: '#ff6155' };
+  if (who === 'wihum') return { name: '위험이', color: '#c9a6ef' };
   if (MEMBERS[who]) return { name: MEMBERS[who].name, color: MEMBERS[who].accent };
   return { name: who, color: '#f4ead2' };
 }
@@ -2786,6 +3054,7 @@ function setDialogueVisible(on) {
   dlgActive = on;
   dom.idleBar.hidden = on;
   dom.dialogueBox.hidden = !on;
+  if (dom.portraitWrap) dom.portraitWrap.classList.remove('talk', 'breathe');
   if (!on) {
     dom.dlgText.textContent = '';
     dom.dlgChoices.innerHTML = '';
@@ -2814,13 +3083,19 @@ function displayLine(beat) {
     dom.dlgBadge.textContent = '안대: ' + UGO_STATUS[ugoStatusIdx];
   } else if (beat.who === 'wihum') {
     dom.dlgBadge.hidden = false;
-    dom.dlgBadge.textContent = '🔥 [최종보스] 금기의 전 멤버';
+    dom.dlgBadge.textContent = '👑 [최종보스] 금단의 어전 주인';
     dom.dlgBadge.classList.add('boss-badge');
   } else {
     dom.dlgBadge.hidden = true;
     dom.dlgBadge.textContent = '';
   }
   drawPortrait(beat.who, beat.itemId);
+  // 대화 초상화 모션: 타이핑 중 끄덕임(talk) → 완료 후 호흡(breathe)
+  if (dom.portraitWrap) {
+    dom.portraitWrap.classList.remove('breathe');
+    void dom.portraitWrap.offsetWidth;
+    dom.portraitWrap.classList.add('talk');
+  }
   const full = beat.text;
   dlg = { who: beat.who, itemId: beat.itemId || null, full, shown: 0, typing: true };
   dom.dlgText.textContent = '';
@@ -2838,6 +3113,7 @@ function finishTyping() {
   dlg.typing = false;
   dom.dlgText.textContent = dlg.full;
   dom.dlgNext.hidden = choiceActive;
+  if (dom.portraitWrap) { dom.portraitWrap.classList.remove('talk'); dom.portraitWrap.classList.add('breathe'); }
 }
 
 function pullBeat() {
@@ -2998,11 +3274,23 @@ function interactWith(ent) {
   }
   if (ent.kind === 'boss') {
     if (hasItem('ex_wihum')) {
-      runScript([{ who: 'wihum', text: '…또 왔는가, 꼬마 에구. 금기의 자리는 이미 비었다. 어서 돌아가라. …아바라 한 잔은 덤으로 두지.' }]);
+      runScript([{ who: 'wihum', text: '…또 왔는가, 꼬마 에구. 금기의 자리는 이미 비었다. 어서 돌아가라. …아하~? 아바라 한 잔은 덤으로 두지.' }]);
     } else {
       startBossBattle();
     }
     ent.dir = 'down';
+    return;
+  }
+  if (ent.kind === 'switch') {
+    interactSwitch(ent);
+    return;
+  }
+  if (ent.kind === 'gate') {
+    interactGate();
+    return;
+  }
+  if (ent.kind === 'miniquiz') {
+    runScript(buildMiniQuizScript());
     return;
   }
   if (ent.kind === 'palaceObj') {
@@ -3016,7 +3304,7 @@ function interactWith(ent) {
     return;
   }
   if (ent.kind === 'exitcrack') {
-    runScript([{ who: 'narr', text: '뒤쪽의 흑요석 균열이 희미하게 빛난다. 스튜디오로 돌아가시겠습니까?', choice: [
+    runScript([{ who: 'narr', text: '뒤쪽의 흑요석 균열 포탈이 희미하게 빛난다. 스튜디오로 돌아가시겠습니까?', choice: [
       { label: '돌아간다 — 스튜디오로', then: [
         { do: returnFromPalace },
         { who: 'narr', text: '흑요석 균열을 지나 스튜디오로 돌아왔다.' }
@@ -3062,6 +3350,58 @@ function faceMember(ent) {
   else ent.dir = dy > 0 ? 'down' : 'up';
 }
 
+/* ---------------- 궁궐 회랑: 봉인 스위치 2개 & 어전 대문 ---------------- */
+function interactSwitch(ent) {
+  const flag = ent.switchId === 'brazier' ? 'switch_brazier' : 'switch_altar';
+  if (state.flags[flag]) {
+    runScript([{ who: 'narr', text: ent.switchId === 'brazier'
+      ? '붉은 화로의 봉인이 풀려 불꽃이 일렁이고 있다.'
+      : '아바라 제단의 봉인이 풀려 컵 위로 은은한 빛이 흐르고 있다.' }]);
+    return;
+  }
+  state.flags[flag] = true;
+  Sound.switchOn();
+  spawnBurst(ent.x, ent.y - 12, '#ffd447', 10);
+  const opened = isGateOpen();
+  if (opened) { state.flags.gateOpen = true; state.flags.bothSwitches = true; }
+  writeSave(); saveExists = true;
+  const lines = [];
+  if (ent.switchId === 'brazier') {
+    lines.push({ who: 'narr', text: '붉은 화로에 불이 활활 타오른다! 봉인 스위치가 하나 풀렸다. (1/2)' });
+    lines.push({ who: 'narr', text: opened ? '…콰르릉! 북쪽의 거대한 어전 대문이 열렸다! 이제 붉은 카펫을 따라 위로 올라가자.' : '…다른 한쪽, 오른쪽 플랫폼의 아바라 제단에도 봉인이 남아 있다.' });
+  } else {
+    lines.push({ who: 'narr', text: '아바라 제단 위로 연분홍빛이 번쩍인다! 봉인 스위치가 하나 풀렸다. (1/2)' });
+    lines.push({ who: 'narr', text: opened ? '…콰르릉! 북쪽의 거대한 어전 대문이 열렸다! 이제 붉은 카펫을 따라 위로 올라가자.' : '…왼쪽 플랫폼의 붉은 화로에도 봉인이 남아 있다.' });
+  }
+  updateHud();
+  runScript(lines);
+  if (opened) {
+    Sound.gateOpen();
+    showToast('🔓 봉인 스위치 2개 작동! 북쪽 어전 대문이 열렸다!');
+  }
+}
+
+function interactGate() {
+  if (!isGateOpen()) {
+    const n = corridorSwitchesOn();
+    Sound.deny();
+    runScript([
+      { who: 'narr', text: '거대한 어전 대문은 굳게 닫혀 있다. 봉인 스위치 2곳(붉은 화로 · 아바라 제단)이 모두 빛나야 열린다.' },
+      { who: 'narr', text: `(현재 작동한 봉인 스위치: ${n}/2)` }
+    ]);
+    return;
+  }
+  runScript([{ who: 'narr', text: '어전 대문이 활짝 열려 있다. 붉은 빛이 어전 안쪽에서 새어 나온다. 들어가시겠습니까?', choice: [
+    { label: '들어간다 — 위험의 어전으로', then: [
+      { do: switchToPalace },
+      { who: 'narr', text: '눈을 감았다 뜨니, 웅장한 옥좌 홀. 붉은 카펫 끝의 옥좌 앞에… 라벤더빛 트윈테일의 주인이 서 있다.' }
+    ] },
+    { label: '아직 회랑에 남는다', then: [
+      { who: 'narr', text: '…대문은 계속 열려 있다. 준비가 되면 다시 들어가자.' }
+    ] }
+  ] }]);
+}
+
 /* ---------------- 진행 저장 ---------------- */
 function syncAndSave() {
   writeSave();
@@ -3076,9 +3416,42 @@ function updateHud() {
   dom.chipMembers.innerHTML = `<span class="chip-label">멤버 </span><b>${mc}</b>/5`;
   dom.chipItems.innerHTML = `<span class="chip-label">추억 </span><b>${ic}</b>/10` + (hasItem('ex_wihum') ? ' <span class="chip-ex">EX</span>' : '');
   if (currentZone) dom.hudZone.textContent = ZONES[currentZone].short;
+  updateCrownUI();
+  updateHeartsHud();
   updateIdle();
   // 수첩 열려 있으면 갱신
   if (modalOpen === 'notebook') renderNotebook();
+}
+/* ---------------- 금관 코스튬 (보스 격파 보상) ---------------- */
+function crownOn() { return !!state.flags.crownOn && hasItem('ex_wihum'); }
+function updateCrownUI() {
+  if (!dom.btnCrown) return;
+  const unlocked = hasItem('ex_wihum');
+  dom.btnCrown.hidden = !unlocked;
+  const on = !!state.flags.crownOn;
+  dom.btnCrown.classList.toggle('on', on);
+  dom.btnCrown.title = on ? '위험이의 미니 금관 벗기' : '위험이의 미니 금관 쓰기';
+  dom.btnCrown.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function toggleCrown() {
+  if (!hasItem('ex_wihum')) return false;
+  state.flags.crownOn = !state.flags.crownOn;
+  updateCrownUI();
+  writeSave(); saveExists = true;
+  Sound.crown();
+  showToast(state.flags.crownOn ? '👑 위험이의 미니 금관 ON!' : '👑 위험이의 미니 금관 벗기');
+  if (modalOpen === 'notebook') renderNotebook();
+  return state.flags.crownOn;
+}
+function updateHeartsHud() {
+  if (dom.bossHearts) {
+    let html = '';
+    for (let i = 0; i < MAX_HEARTS; i++) html += `<span class="heart ${i < playerHearts ? 'on' : 'off'}">${i < playerHearts ? '❤' : '♡'}</span>`;
+    dom.bossHearts.innerHTML = html;
+  }
+  if (dom.bossPhase) {
+    dom.bossPhase.textContent = bossPhase === 'dodge' ? '⚠ 탄막 회피' : (bossPhase === 'victory' ? '👑 격파' : (bossPhase === 'quiz' ? '❓ 심문' : ''));
+  }
 }
 function updateIdle() {
   const touch = isTouchUI();
@@ -3087,9 +3460,19 @@ function updateIdle() {
     : '방향키/WASD 이동 · Space 조사 · Tab 수첩';
   const mc = memberMetCount();
   let txt;
-  if (world === 'palace') {
+  if (dodge.active) {
+    txt = '⚠ 용암 탄막 회피! 방향키·WASD·십자패드로 에구를 움직여 4.5초를 버텨라!';
+  } else if (world === 'corridor') {
+    if (hasItem('ex_wihum') || state.flags.bossDefeated) {
+      txt = '금단의 궁궐을 빠져나가 스튜디오로 돌아가자. (아래쪽 귀환 포탈)';
+    } else if (isGateOpen()) {
+      txt = '어전 대문이 열렸다! 북쪽 대문으로 들어가 위험이의 어전에 도전하자.';
+    } else {
+      txt = `용암 회랑 — 석판을 읽고 봉인 스위치 2개를 작동시켜 어전 대문을 열자. (${corridorSwitchesOn()}/2)`;
+    }
+  } else if (world === 'palace') {
     txt = hasItem('ex_wihum')
-      ? '금단의 궁궐을 빠져나가 스튜디오로 돌아가자. (아래쪽 귀환 균열)'
+      ? '금단의 궁궐을 빠져나가 스튜디오로 돌아가자. (아래쪽 귀환 포탈)'
       : '금단의 궁궐 — 위험의 어전. 붉은 카펫을 따라 옥좌 앞의 주인에게 말을 걸어 보자.';
   } else if (mc >= 5 && !state.endingSeen) {
     txt = '모든 멤버를 만났어요! 편집실(오른쪽 아래)의 ‘마지막 모니터’로 가 보세요.';
@@ -3158,6 +3541,15 @@ function buildExNotebookCard() {
   text.className = 'ex-text';
   text.textContent = unlocked ? it.desc : it.hint;
   info.appendChild(kind); info.appendChild(name); info.appendChild(text);
+  if (unlocked) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btnExCrown';
+    btn.className = 'ex-crown-btn' + (crownOn() ? ' on' : '');
+    btn.textContent = crownOn() ? '👑 위험이의 미니 금관 벗기' : '👑 위험이의 미니 금관 쓰기';
+    btn.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleCrown(); });
+    info.appendChild(btn);
+  }
   card.appendChild(iconBox); card.appendChild(info);
   return card;
 }
@@ -3193,7 +3585,7 @@ function showToast(text) {
   }, 1900);
 }
 function openNotebook() {
-  if (modalOpen) return;
+  if (modalOpen || dodge.active) return;
   clearHeldDirs();
   modalOpen = 'notebook';
   renderNotebook();
@@ -3202,7 +3594,7 @@ function openNotebook() {
   Sound.open();
 }
 function openHelp() {
-  if (modalOpen) return;
+  if (modalOpen || dodge.active) return;
   clearHeldDirs();
   modalOpen = 'help';
   dom.btnGoTitle.hidden = mode !== 'play';
@@ -3248,17 +3640,325 @@ function bossWrongFeedback() {
   flashTimer = setTimeout(() => { dom.lavaFlash.hidden = true; dom.lavaFlash.classList.remove('hit'); }, 720);
   showToast('🔥 용암 데미지! …하지만 아직 쓰러지지 않았다.');
 }
+
+/* ---------------- 연출 파티클 · 트랜지션 · 컷인 ---------------- */
+function playTransition() {
+  if (!dom.screenFade) return;
+  dom.screenFade.classList.remove('trans');
+  void dom.screenFade.offsetWidth;
+  dom.screenFade.classList.add('trans');
+}
+function flashGold() { goldFlashT = 0.95; }
+function showBossCutin() {
+  if (!dom.bossCutin) return;
+  dom.bossCutin.classList.remove('show');
+  void dom.bossCutin.offsetWidth;
+  dom.bossCutin.classList.add('show');
+  clearTimeout(bossCutinTimer);
+  bossCutinTimer = setTimeout(() => dom.bossCutin.classList.remove('show'), 2300);
+}
+function spawnBurst(x, y, col, n = 12, opts = {}) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 20 + Math.random() * 62;
+    FX.sparks.push({
+      x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 22,
+      life: 0.42 + Math.random() * 0.3, max: 0.72, grav: 95,
+      col: (opts.red && i % 2 === 0) ? '#ff5a3c' : col, size: i % 3 === 0 ? 2 : 1
+    });
+  }
+}
+function spawnDust(x, y, n = 2) {
+  for (let i = 0; i < n; i++) {
+    FX.dust.push({
+      x: x + (Math.random() * 8 - 4), y: y - 1 - Math.random() * 2,
+      vx: Math.random() * 16 - 8, vy: -5 - Math.random() * 11,
+      life: 0.28 + Math.random() * 0.15, max: 0.43, size: Math.random() < 0.35 ? 2 : 1
+    });
+  }
+}
+function spawnFireworks() {
+  // 카메라에 보이도록 플레이어 주변(화면 중앙)과 보스 위치에 황금 폭죽 버스트
+  const b = PALACE_ENTITIES.find((e) => e.kind === 'boss');
+  const centers = [
+    { x: player.x, y: player.y - 34 },
+    { x: player.x - 44, y: player.y - 58 },
+    { x: player.x + 44, y: player.y - 52 },
+    { x: player.x + 8, y: player.y - 84 }
+  ];
+  if (b && Math.abs(b.x - player.x) < 170 && Math.abs(b.y - player.y) < 120) centers.push({ x: b.x, y: b.y - 26 });
+  const cols = ['#ffd447', '#fff3b0', '#ff9a2e', '#ff6155', '#ffb347', '#fff7e8'];
+  centers.forEach((c, k) => {
+    const delay = k * 0.18;
+    for (let i = 0; i < 30; i++) {
+      const a = (Math.PI * 2 * i) / 30 + Math.random() * 0.25;
+      const sp = 34 + Math.random() * 72;
+      FX.fireworks.push({
+        x: c.x, y: c.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1.05 + Math.random() * 0.55, max: 1.6, delay,
+        col: cols[(i + k) % cols.length], size: i % 3 === 0 ? 2 : 1
+      });
+    }
+  });
+  setTimeout(() => { if (mode === 'play') Sound.firework(0.05); }, 300);
+  setTimeout(() => { if (mode === 'play') Sound.firework(0.05); }, 640);
+  setTimeout(() => { if (mode === 'play') Sound.firework(0.05); }, 980);
+}
+function triggerBossHitFx() {
+  bossHitT = 0.5;
+  const b = PALACE_ENTITIES.find((e) => e.kind === 'boss');
+  if (b) spawnBurst(b.x, b.y - 12, '#ffd447', 16, { red: true });
+  dom.screenWrap.classList.remove('shake');
+  void dom.screenWrap.offsetWidth;
+  dom.screenWrap.classList.add('shake');
+  clearTimeout(shakeTimer);
+  shakeTimer = setTimeout(() => dom.screenWrap.classList.remove('shake'), 340);
+}
+function updateFx(dt) {
+  if (bossHitT > 0) bossHitT = Math.max(0, bossHitT - dt);
+  if (goldFlashT > 0) goldFlashT = Math.max(0, goldFlashT - dt);
+  for (let i = FX.dust.length - 1; i >= 0; i--) {
+    const p = FX.dust[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 18 * dt; p.life -= dt;
+    if (p.life <= 0) FX.dust.splice(i, 1);
+  }
+  for (let i = FX.sparks.length - 1; i >= 0; i--) {
+    const p = FX.sparks[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.grav || 90) * dt; p.life -= dt;
+    if (p.life <= 0) FX.sparks.splice(i, 1);
+  }
+  for (let i = FX.fireworks.length - 1; i >= 0; i--) {
+    const p = FX.fireworks[i];
+    if (p.delay > 0) { p.delay -= dt; continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 34 * dt;
+    p.vx *= Math.max(0, 1 - dt * 1.1); p.vy *= Math.max(0, 1 - dt * 1.1);
+    p.life -= dt;
+    if (p.life <= 0) FX.fireworks.splice(i, 1);
+  }
+}
+
+/* ---------------- 보스전 상태 머신: 퀴즈 반격 ↔ 실시간 탄막 회피 ---------------- */
+function resetDodge() {
+  dodge.active = false; dodge.t = 0; dodge.invuln = 0;
+  dodge.bullets.length = 0; dodge.warnings.length = 0; dodge.splashes.length = 0; dodge.sparks.length = 0;
+  dodge.waveT = 0; dodge.wave = 0; dodge.muzzleT = 0;
+  if (dom.dodgeHud) dom.dodgeHud.hidden = true;
+  if (dom.dodgeFill) dom.dodgeFill.style.width = '100%';
+}
 function startBossBattle() {
+  resetDodge();
   bossFails = 0;
   bossRound = 1;
+  bossPhase = 'quiz';
+  playerHearts = MAX_HEARTS;
+  bossHitT = 0;
   setBossHp(100);
+  updateHeartsHud();
   Sound.bossEnter();
+  showBossCutin();
   runScript(buildBossScript());
+}
+function bossCorrectHit(nextRound, nextHp) {
+  bossRound = nextRound;
+  setBossHp(nextHp);
+  Sound.bossHit();
+  Sound.slash();
+  triggerBossHitFx();
+  // 반격 정답 보상: 하트 1칸 회복 (최대 5칸)
+  if (playerHearts < MAX_HEARTS) { playerHearts++; Sound.heal(); showToast('💗 반격 성공! 하트 1칸 회복'); }
+  updateHeartsHud();
+}
+function askBossQuestion(round) {
+  bossPhase = 'quiz';
+  updateHeartsHud();
+  runScript(bossQuestionScript(round));
+}
+function beginDodgeThen(nextRound) {
+  dodge.nextRound = nextRound;
+  startDodgePhase();
+}
+function startDodgePhase() {
+  dodge.active = true; dodge.t = 0; dodge.dur = 4.5; dodge.invuln = 0.35;
+  dodge.bullets.length = 0; dodge.warnings.length = 0; dodge.splashes.length = 0; dodge.sparks.length = 0;
+  dodge.waveT = 0.25; dodge.wave = 0; dodge.muzzleT = 0; dodge.hits = 0;
+  bossPhase = 'dodge';
+  if (dom.dodgeHud) dom.dodgeHud.hidden = false;
+  if (dom.dodgeFill) dom.dodgeFill.style.width = '100%';
+  if (dom.dodgeTime) dom.dodgeTime.textContent = dodge.dur.toFixed(1) + '초';
+  const A = dodge.arena;
+  player.x = Math.max(A.x0 + 10, Math.min(A.x1 - 10, player.x));
+  player.y = Math.max(A.y0 + 26, Math.min(A.y1, player.y));
+  snapCamera();
+  Sound.dodgeStart();
+  updateHeartsHud();
+  lastPromptKey = '';
+  updateIdle();
+}
+function updateDodge(dt) {
+  if (!dodge.active) return;
+  dodge.t += dt;
+  if (dodge.invuln > 0) dodge.invuln = Math.max(0, dodge.invuln - dt);
+  if (dodge.muzzleT > 0) dodge.muzzleT = Math.max(0, dodge.muzzleT - dt);
+
+  const boss = PALACE_ENTITIES.find((e) => e.kind === 'boss');
+  const bx = boss ? boss.x : 288, by = boss ? boss.y - 12 : 112;
+  const A = dodge.arena;
+
+  // 웨이브: 0.6초마다 짝수=조준 아바라 컵 탄막, 홀수=바닥 경고 타일 → 용암 분출
+  dodge.waveT -= dt;
+  if (dodge.waveT <= 0 && dodge.t < dodge.dur - 0.65) {
+    dodge.waveT = 0.6;
+    if (dodge.wave % 2 === 0) {
+      const ang = Math.atan2((player.y - 8) - by, player.x - bx);
+      for (let i = 0; i < 3; i++) {
+        const off = (i - 1) * 0.22;
+        const a = ang + off;
+        dodge.bullets.push({ x: bx, y: by, vx: Math.cos(a) * 60, vy: Math.sin(a) * 60, kind: 'cup', r: 3, age: 0 });
+      }
+      dodge.muzzleT = 0.18;
+      Sound.shoot();
+    } else {
+      const cand = [];
+      const ptx = Math.floor(player.x / TILE), pty = Math.floor((player.y - 4) / TILE);
+      cand.push([ptx, pty]);
+      for (let i = 0; i < 3; i++) {
+        const tx = 4 + Math.floor(Math.random() * 28), ty = 7 + Math.floor(Math.random() * 13);
+        const gx = tx * TILE + 8, gy = ty * TILE + 8;
+        // 플레이어 발밑·진행 경로 바로 위에는 추가 경고를 겹치지 않게 (이미 한 개는 조준됨)
+        if (Math.hypot(gx - player.x, gy - (player.y - 4)) < 60) continue;
+        cand.push([tx, ty]);
+      }
+      const seen = new Set();
+      for (const [tx, ty] of cand) {
+        const key = tx + ',' + ty;
+        if (seen.has(key)) continue; seen.add(key);
+        const gx = tx * TILE + 8, gy = ty * TILE + 8;
+        if (gx < A.x0 || gx > A.x1 || gy < A.y0 || gy > A.y1 + 4) continue;
+        dodge.warnings.push({ x: gx, y: gy, t: 0, dur: 0.6 });
+      }
+      Sound.danger();
+    }
+    dodge.wave++;
+  }
+
+  // 예고 → 용암 분출
+  for (let i = dodge.warnings.length - 1; i >= 0; i--) {
+    const w = dodge.warnings[i];
+    w.t += dt;
+    if (w.t >= w.dur) {
+      dodge.splashes.push({ x: w.x, y: w.y, t: 0, dur: 0.4, r: 10 });
+      for (let k = 0; k < 6; k++) {
+        const a = Math.random() * Math.PI * 2, sp = 14 + Math.random() * 34;
+        dodge.sparks.push({ x: w.x, y: w.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 26, life: 0.35 + Math.random() * 0.2, col: k % 2 ? '#ffd447' : '#ff7a1e' });
+      }
+      dodge.warnings.splice(i, 1);
+      Sound.splash();
+    }
+  }
+  // 탄막 이동 · 충돌
+  const pcx = player.x, pcy = player.y - 8;
+  for (let i = dodge.bullets.length - 1; i >= 0; i--) {
+    const b = dodge.bullets[i];
+    b.x += b.vx * dt; b.y += b.vy * dt; b.age += dt;
+    if (b.x < A.x0 - 24 || b.x > A.x1 + 24 || b.y < A.y0 - 24 || b.y > A.y1 + 24 || b.age > 5) { dodge.bullets.splice(i, 1); continue; }
+    if (dodge.invuln <= 0 && Math.hypot(b.x - pcx, b.y - pcy) < b.r + 4) {
+      dodge.bullets.splice(i, 1);
+      dodgeHit(b.vx, b.vy);
+      if (!dodge.active) return;
+    }
+  }
+  for (let i = dodge.splashes.length - 1; i >= 0; i--) {
+    const s = dodge.splashes[i];
+    s.t += dt;
+    if (s.t >= s.dur) { dodge.splashes.splice(i, 1); continue; }
+    if (s.t > 0.05 && dodge.invuln <= 0 && Math.hypot(s.x - pcx, s.y - pcy) < s.r + 4) {
+      const dx = pcx - s.x, dy = pcy - s.y, d = Math.hypot(dx, dy) || 1;
+      dodgeHit((dx / d) * 80, (dy / d) * 80);
+      if (!dodge.active) return;
+    }
+  }
+  for (let i = dodge.sparks.length - 1; i >= 0; i--) {
+    const p = dodge.sparks[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 110 * dt; p.life -= dt;
+    if (p.life <= 0) dodge.sparks.splice(i, 1);
+  }
+  const remain = Math.max(0, dodge.dur - dodge.t);
+  if (dom.dodgeFill) dom.dodgeFill.style.width = Math.min(100, (remain / dodge.dur) * 100).toFixed(1) + '%';
+  if (dom.dodgeTime) dom.dodgeTime.textContent = remain.toFixed(1) + '초';
+
+  if (dodge.t >= dodge.dur) {
+    const next = dodge.nextRound;
+    resetDodge();
+    dodge.nextRound = 0;
+    Sound.dodgeClear();
+    // 탄막 회피 생존 보상: 하트 1칸 회복 (최대 5칸)
+    if (playerHearts < MAX_HEARTS) playerHearts++;
+    updateHeartsHud();
+    if (next) askBossQuestion(next);
+  }
+}
+function dodgeHit(kx = 0, ky = 0) {
+  if (dodge.invuln > 0 || !dodge.active) return;
+  playerHearts = Math.max(0, playerHearts - 1);
+  dodge.hits++;
+  dodge.invuln = 1.0;
+  Sound.playerHit();
+  updateHeartsHud();
+  dom.screenWrap.classList.remove('shake');
+  void dom.screenWrap.offsetWidth;
+  dom.screenWrap.classList.add('shake');
+  clearTimeout(shakeTimer);
+  shakeTimer = setTimeout(() => dom.screenWrap.classList.remove('shake'), 420);
+  dom.lavaFlash.hidden = false;
+  dom.lavaFlash.classList.remove('hit');
+  void dom.lavaFlash.offsetWidth;
+  dom.lavaFlash.classList.add('hit');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => { dom.lavaFlash.hidden = true; dom.lavaFlash.classList.remove('hit'); }, 520);
+  spawnBurst(player.x, player.y - 8, '#ff8a1e', 12, { red: true });
+  const d = Math.hypot(kx, ky) || 1;
+  tryMove((kx / d) * 8, (ky / d) * 8);
+  if (playerHearts <= 0) dodgeDefeat();
+}
+function dodgeDefeat() {
+  resetDodge();
+  bossPhase = 'idle';
+  bossRound = 0;
+  bossFails++;
+  playerHearts = MAX_HEARTS;
+  setBossHp(100);
+  updateHeartsHud();
+  player.x = 288; player.y = 300; player.dir = 'up';
+  snapCamera(); clearHeldDirs();
+  Sound.bossWrong(); Sound.deny();
+  showToast('💀 하트 소진… 어전 입구에서 다시 일어섰다!');
+  runScript([{ who: 'narr', text: '…하트가 모두 타 버렸다. 정신을 차려 보니 어전 입구. 옥좌 앞의 위험이가 다시 기다리고 있다. (재도전 가능)' }]);
+  updateIdle();
+}
+
+function switchToCorridor() {
+  world = 'corridor';
+  document.body.classList.add('palace-mode');
+  resetDodge(); bossPhase = 'idle';
+  player.x = 288; player.y = 316; player.dir = 'up';
+  snapCamera(); clearHeldDirs();
+  currentZone = 'corridor';
+  dom.hudZone.textContent = ZONES.corridor.short;
+  dom.hudZone.classList.add('palace-zone');
+  showZoneBanner('corridor');
+  showBossHud(true);
+  setBossHp(hasItem('ex_wihum') ? 0 : 100);
+  playerHearts = MAX_HEARTS; updateHeartsHud();
+  lastPromptKey = '';
+  playTransition();
+  Sound.bossEnter();
+  Sound.startBgm('boss');
+  updateIdle();
 }
 function switchToPalace() {
   world = 'palace';
   document.body.classList.add('palace-mode');
-  player.x = 288; player.y = 332; player.dir = 'up';
+  resetDodge(); bossPhase = 'idle';
+  player.x = 288; player.y = 300; player.dir = 'up';
   snapCamera(); clearHeldDirs();
   currentZone = 'palace';
   dom.hudZone.textContent = ZONES.palace.short;
@@ -3266,11 +3966,15 @@ function switchToPalace() {
   showZoneBanner('palace');
   showBossHud(true);
   setBossHp(hasItem('ex_wihum') ? 0 : 100);
+  playerHearts = MAX_HEARTS; updateHeartsHud();
   lastPromptKey = '';
+  playTransition();
   Sound.bossEnter();
   Sound.startBgm('boss');
+  updateIdle();
 }
 function returnFromPalace() {
+  resetDodge(); bossPhase = 'idle';
   world = 'studio';
   document.body.classList.remove('palace-mode');
   dom.hudZone.classList.remove('palace-zone');
@@ -3282,6 +3986,8 @@ function returnFromPalace() {
   currentZone = detectZone();
   dom.hudZone.textContent = ZONES[currentZone].short;
   lastPromptKey = '';
+  playTransition();
+  updateIdle();
 }
 
 /* ============================================================
@@ -3294,9 +4000,12 @@ function snapCamera() {
 function enterPlay() {
   mode = 'play';
   world = 'studio';
+  resetDodge(); bossPhase = 'idle'; bossHitT = 0; goldFlashT = 0;
+  playerHearts = MAX_HEARTS;
   document.body.classList.remove('palace-mode');
   dom.hudZone.classList.remove('palace-zone');
   if (dom.bossHud) dom.bossHud.hidden = true;
+  if (dom.bossCutin) dom.bossCutin.classList.remove('show');
   dom.dialogueZone.classList.remove('boss-mode');
   dom.dlgBadge.classList.remove('boss-badge');
   Sound.startBgm('main');
@@ -3340,6 +4049,8 @@ function goTitle() {
   if (mode === 'play') writeSave();
   mode = 'title';
   world = 'studio';
+  resetDodge(); bossPhase = 'idle';
+  if (dom.bossCutin) dom.bossCutin.classList.remove('show');
   document.body.classList.remove('palace-mode');
   dom.hudZone.classList.remove('palace-zone');
   if (dom.bossHud) dom.bossHud.hidden = true;
@@ -3372,6 +4083,8 @@ function showEnding() {
   mode = 'ending';
   world = 'studio';
   modalOpen = null;
+  resetDodge(); bossPhase = 'idle';
+  if (dom.bossCutin) dom.bossCutin.classList.remove('show');
   document.body.classList.remove('playing', 'palace-mode');
   dom.hudZone.classList.remove('palace-zone');
   if (dom.bossHud) dom.bossHud.hidden = true;
@@ -3400,9 +4113,11 @@ const ZONES = {
   living: { short: '거실', banner: '📷 거실 — 신년계획 사진보드' },
   editing: { short: '편집실', banner: '▶ 편집실 — 시작과 마지막 모니터' },
   lobby: { short: '중앙 로비', banner: '중앙 로비 — 다섯 명의 이야기' },
-  palace: { short: '금단의 궁궐', banner: '🔥 금단의 궁궐 — 위험의 어전' }
+  corridor: { short: '금단의 궁궐 · 용암 회랑', banner: '🔥 금단의 궁궐 · 용암 회랑 — 봉인을 풀고 어전으로' },
+  palace: { short: '금단의 궁궐 · 위험의 어전', banner: '👑 금단의 궁궐 · 위험의 어전' }
 };
 function detectZone() {
+  if (world === 'corridor') return 'corridor';
   if (world === 'palace') return 'palace';
   const tx = Math.floor(player.x / TILE);
   const ty = Math.floor((player.y - 4) / TILE);
@@ -3428,7 +4143,7 @@ const DUST = Array.from({ length: 16 }, (_, i) => ({
 }));
 
 function updateTags(target) {
-  const showTags = mode === 'play' && !dlgActive;
+  const showTags = mode === 'play' && !dlgActive && !dodge.active;
   if (!showTags) {
     for (const id of MEMBER_ORDER) tagEls[id].hidden = true;
     tagEls.ugoPatch.hidden = true;
@@ -3459,7 +4174,7 @@ function updateTags(target) {
   } else {
     for (const id of MEMBER_ORDER) tagEls[id].hidden = true;
     tagEls.ugoPatch.hidden = true;
-    const bossEnt = PALACE_ENTITIES.find((e) => e.kind === 'boss');
+    const bossEnt = world === 'palace' ? PALACE_ENTITIES.find((e) => e.kind === 'boss') : null;
     if (bossEnt && tagEls.boss) {
       const sx = bossEnt.x - camX, sy = bossEnt.y - 24 - camY;
       if (sx < 14 || sx > VIEW_W - 14 || sy < 10 || sy > VIEW_H - 4) tagEls.boss.hidden = true;
@@ -3481,10 +4196,13 @@ function updateTags(target) {
     else label = '조사';
     const key = (touch ? 'A' : 'Space') + ' · ' + label + ' · ' + target.id;
     if (key !== lastPromptKey) { tagEls.prompt.textContent = (touch ? 'A' : 'Space') + ' · ' + label; lastPromptKey = key; }
-    const sx = Math.max(26, Math.min(VIEW_W - 26, target.x - camX));
+    tagEls.prompt.hidden = false;
+    // 프롬프트가 화면 밖으로 밀리지 않도록 실제 태그 너비를 반영해 가로 위치를 보정
+    const wrapW = (dom.screenWrap && dom.screenWrap.clientWidth) || VIEW_W;
+    const half = ((tagEls.prompt.offsetWidth || 60) / 2) / wrapW * VIEW_W + 2;
+    const sx = Math.max(Math.min(half, VIEW_W / 2), Math.min(VIEW_W - Math.min(half, VIEW_W / 2), target.x - camX));
     const topY = target.spr ? target.y - target.spr.height : target.y - 20;
     const sy = Math.max(16, Math.min(VIEW_H - 2, topY - 15 - camY));
-    tagEls.prompt.hidden = false;
     placeTag(tagEls.prompt, sx, sy);
   } else {
     tagEls.prompt.hidden = true;
@@ -3521,39 +4239,52 @@ const EMBERS = Array.from({ length: 28 }, (_, i) => ({
   col: i % 3 === 0 ? '#ffd447' : (i % 3 === 1 ? '#ff8a1e' : '#ff4b2b')
 }));
 
-function drawPalaceGroundFx(g, cxi, cyi) {
-  // 용암 해자 반짝임
+function drawDarkGroundFx(g, cxi, cyi, grid, ents) {
+  // 용암 해자 반짝임 + 거품
   const tx0 = Math.floor(cxi / TILE), ty0 = Math.floor(cyi / TILE);
   for (let ty = ty0; ty <= ty0 + Math.ceil(VIEW_H / TILE) + 1; ty++) {
     for (let tx = tx0; tx <= tx0 + Math.ceil(VIEW_W / TILE) + 1; tx++) {
-      if (PALACE_GRID[ty]?.[tx] !== 'L') continue;
+      if (grid[ty]?.[tx] !== 'L') continue;
       const h = hash2(tx, ty);
       const sx = tx * TILE - cxi, sy = ty * TILE - cyi;
       const ph = Math.sin(timeAcc * 4 + (h % 17));
       if (ph > 0.3) { g.fillStyle = '#fff3b0'; g.fillRect(sx + 3 + (h % 9), sy + 4 + ((h >> 3) % 8), 2, 1); }
       if (ph < -0.5) { g.fillStyle = '#ffb347'; g.fillRect(sx + 2 + ((h >> 5) % 10), sy + 9 + ((h >> 2) % 4), 3, 1); }
+      // 용암 거품: 천천히 부풀었다 터지는 픽셀 기포
+      const bt = (timeAcc * 1.1 + (h % 13) * 0.37) % 3;
+      if (bt < 0.7) {
+        const bk = bt / 0.7;
+        const bx_ = sx + 3 + ((h >> 4) % 9), by_ = sy + 5 + ((h >> 7) % 7);
+        g.fillStyle = 'rgba(255,244,180,0.85)';
+        g.fillRect(bx_, by_ + 2 - Math.round(bk * 2), bk > 0.5 ? 3 : 2, bk > 0.5 ? 3 : 2);
+        g.fillStyle = 'rgba(255,140,40,0.9)';
+        g.fillRect(bx_ - 1, by_ + 3, 5, 1);
+      } else if (bt < 1.0) {
+        const bx_ = sx + 3 + ((h >> 4) % 9), by_ = sy + 4 + ((h >> 7) % 7);
+        g.fillStyle = '#ffd447'; g.fillRect(bx_ - 2, by_, 1, 1); g.fillRect(bx_ + 3, by_ - 1, 1, 1); g.fillRect(bx_, by_ - 2, 1, 1);
+      }
     }
   }
-  // 화로 불빛
-  for (const e of PALACE_ENTITIES) {
+  // 화로 불빛 일렁임
+  for (const e of ents) {
     if (!e.flame) continue;
     const sx = e.x - cxi, sy = e.y - 12 - cyi;
     if (sx < -44 || sx > VIEW_W + 44 || sy < -44 || sy > VIEW_H + 44) continue;
-    const flick = 0.85 + 0.15 * Math.sin(timeAcc * 11 + e.x * 0.7);
-    const grd = g.createRadialGradient(sx, sy, 2, sx, sy, 42);
-    grd.addColorStop(0, `rgba(255,150,50,${(0.26 * flick).toFixed(3)})`);
+    const flick = 0.8 + 0.2 * Math.sin(timeAcc * 11 + e.x * 0.7) * Math.sin(timeAcc * 5.3 + e.y * 0.4);
+    const grd = g.createRadialGradient(sx, sy, 2, sx, sy, 44);
+    grd.addColorStop(0, `rgba(255,150,50,${(0.28 * flick).toFixed(3)})`);
     grd.addColorStop(1, 'rgba(255,60,0,0)');
-    g.fillStyle = grd; g.fillRect(sx - 42, sy - 42, 84, 84);
+    g.fillStyle = grd; g.fillRect(sx - 44, sy - 44, 88, 88);
   }
 }
-function drawPalaceAirFx(g, cxi, cyi) {
+function drawDarkAirFx(g, cxi, cyi, ents) {
   // 화로 불꽃 픽셀
-  for (const e of PALACE_ENTITIES) {
+  for (const e of ents) {
     if (!e.flame) continue;
     const sx = Math.round(e.x - cxi), base = Math.round(e.y - 16 - cyi);
     if (sx < -12 || sx > VIEW_W + 12 || base < -16 || base > VIEW_H + 24) continue;
-    const f1 = Math.round(Math.sin(timeAcc * 9 + e.x) * 1.3);
-    const f2 = Math.round(Math.sin(timeAcc * 13 + e.y) * 1.1);
+    const f1 = Math.round(Math.sin(timeAcc * 9 + e.x) * 1.4);
+    const f2 = Math.round(Math.sin(timeAcc * 13 + e.y) * 1.2);
     px(g, sx - 2, base - 5 + f1, 4, 6, '#ff7a1e');
     px(g, sx - 1, base - 9 + f1, 2, 5, '#ffd447');
     px(g, sx, base - 11 + f2, 1, 3, '#fff3b0');
@@ -3580,17 +4311,204 @@ function drawPalaceAirFx(g, cxi, cyi) {
   g.fillRect(110, 0, 100, 96);
 }
 
+/* ---------------- 포탈 · 대문 · 탄막 · 버블 · 금관 연출 ---------------- */
+function drawPortalFx(g, wx, wy, cxi, cyi, colA, colB, h = 28, n = 12) {
+  const bx = Math.round(wx - cxi), by = Math.round(wy - cyi);
+  if (bx < -44 || bx > VIEW_W + 44 || by < -50 || by > VIEW_H + 50) return;
+  const pulse = 0.13 + 0.08 * Math.sin(timeAcc * 4);
+  const grd = g.createRadialGradient(bx, by - h / 2, 2, bx, by - h / 2, 28);
+  grd.addColorStop(0, `rgba(255,80,40,${pulse.toFixed(3)})`);
+  grd.addColorStop(1, 'rgba(255,40,0,0)');
+  g.fillStyle = grd; g.fillRect(bx - 28, by - h / 2 - 28, 56, 56);
+  for (let i = 0; i < n; i++) {
+    const ph = ((timeAcc * 0.75 + i / n) % 1);
+    const px_ = bx + Math.round(Math.sin(timeAcc * 2.4 + i * 1.9) * 7);
+    const py_ = by - Math.round(ph * (h + 14)) - 2;
+    g.globalAlpha = (1 - ph) * 0.9;
+    g.fillStyle = i % 2 ? colA : colB;
+    g.fillRect(px_, py_, (i % 3 === 1) ? 2 : 1, 1);
+  }
+  g.globalAlpha = 1;
+}
+function drawGate(g, cxi, cyi) {
+  const x0 = Math.round(272 - cxi), y0 = Math.round(14 - cyi);
+  if (x0 > VIEW_W || x0 + 32 < 0 || y0 > VIEW_H || y0 + 38 < 0) return;
+  const open = isGateOpen();
+  px(g, x0, y0, 32, 38, '#0b0714');
+  px(g, x0 + 2, y0 + 2, 28, 36, '#241330');
+  if (!open) {
+    px(g, x0 + 3, y0 + 4, 12, 32, '#3a1424');
+    px(g, x0 + 17, y0 + 4, 12, 32, '#3a1424');
+    px(g, x0 + 3, y0 + 4, 12, 2, '#d9a441'); px(g, x0 + 17, y0 + 4, 12, 2, '#d9a441');
+    px(g, x0 + 8, y0 + 8, 2, 24, '#6d1f3c'); px(g, x0 + 22, y0 + 8, 2, 24, '#6d1f3c');
+    px(g, x0 + 5, y0 + 17, 8, 2, '#c9301f'); px(g, x0 + 19, y0 + 17, 8, 2, '#c9301f');
+    px(g, x0 + 13, y0 + 19, 2, 3, '#ffd447'); px(g, x0 + 17, y0 + 19, 2, 3, '#ffd447');
+    const pulse = Math.sin(timeAcc * 5) > 0 ? '#ff6155' : '#8a2a3c';
+    px(g, x0 + 15, y0 + 10, 2, 4, pulse);
+    px(g, x0 + 14, y0 + 27, 4, 4, '#d9a441'); px(g, x0 + 15, y0 + 26, 2, 1, '#d9a441');
+  } else {
+    px(g, x0 + 3, y0 + 4, 26, 34, '#12060f');
+    const glow = 0.5 + 0.25 * Math.sin(timeAcc * 4);
+    g.fillStyle = `rgba(255,80,50,${glow.toFixed(3)})`;
+    g.fillRect(x0 + 7, y0 + 10, 18, 28);
+    g.fillStyle = 'rgba(255,190,120,0.75)';
+    g.fillRect(x0 + 12, y0 + 20, 8, 18);
+    px(g, x0, y0 + 4, 4, 34, '#3a1424'); px(g, x0 + 28, y0 + 4, 4, 34, '#3a1424');
+    px(g, x0, y0 + 4, 4, 2, '#d9a441'); px(g, x0 + 28, y0 + 4, 4, 2, '#d9a441');
+    px(g, x0 + 4, y0, 24, 4, '#d9a441'); px(g, x0 + 12, y0 + 1, 8, 2, '#ff6155');
+    for (let i = 0; i < 6; i++) {
+      const ph = (timeAcc * 0.8 + i / 6) % 1;
+      g.fillStyle = i % 2 ? '#ff8a1e' : '#ffd447';
+      g.globalAlpha = (1 - ph) * 0.8;
+      g.fillRect(x0 + 10 + ((i * 5) % 12), y0 + 36 - Math.round(ph * 20), 1, 1);
+    }
+    g.globalAlpha = 1;
+  }
+}
+function drawDodgeFloorFx(g, cxi, cyi) {
+  for (const w of dodge.warnings) {
+    const sx = Math.round(w.x - cxi), sy = Math.round(w.y - cyi);
+    const k = Math.min(1, w.t / w.dur);
+    const blink = Math.floor(w.t * 14) % 2 === 0;
+    g.fillStyle = blink ? 'rgba(255,60,40,0.55)' : 'rgba(255,120,40,0.32)';
+    g.fillRect(sx - 8, sy - 8, 16, 16);
+    g.strokeStyle = '#ff6155'; g.lineWidth = 1;
+    g.strokeRect(sx - 7.5, sy - 7.5, 15, 15);
+    const rr = Math.max(1, Math.round(7 * (1 - k)));
+    g.fillStyle = '#ffd447';
+    g.fillRect(sx - rr, sy - 1, rr * 2, 2);
+    g.fillRect(sx - 1, sy - rr, 2, rr * 2);
+    g.fillStyle = '#fff3b0'; g.fillRect(sx - 1, sy - 1, 2, 2);
+  }
+  for (const s of dodge.splashes) {
+    const sx = Math.round(s.x - cxi), sy = Math.round(s.y - cyi);
+    const k = s.t / s.dur;
+    const r = Math.round(s.r * (0.5 + k * 0.7));
+    g.fillStyle = 'rgba(255,90,30,0.45)';
+    g.fillRect(sx - r - 2, sy - r - 2, (r + 2) * 2, (r + 2) * 2);
+    g.fillStyle = '#ff7a1e'; g.fillRect(sx - r, sy - r, r * 2, r * 2);
+    g.fillStyle = '#ffd447'; g.fillRect(sx - r + 3, sy - r + 3, (r - 3) * 2, (r - 3) * 2);
+    g.fillStyle = '#fff7e8'; g.fillRect(sx - 3, sy - 3, 6, 6);
+  }
+}
+function drawDodgeAirFx(g, cxi, cyi) {
+  for (const b of dodge.bullets) {
+    const sx = Math.round(b.x - cxi), sy = Math.round(b.y - cyi);
+    g.fillStyle = 'rgba(252,181,237,0.4)';
+    g.fillRect(sx - Math.round(b.vx * 0.05) - 1, sy - Math.round(b.vy * 0.05) - 1, 3, 3);
+    px(g, sx - 3, sy - 3, 7, 7, '#1a1420');
+    px(g, sx - 2, sy - 1, 5, 5, '#FCB5ED');
+    px(g, sx - 1, sy - 2, 3, 1, '#fff1f7');
+    px(g, sx + 1, sy - 4, 1, 2, '#c96bb0');
+    px(g, sx - 1, sy + 1, 2, 1, '#c96bb0');
+  }
+  for (const p of dodge.sparks) {
+    g.globalAlpha = Math.max(0, Math.min(1, p.life * 3));
+    g.fillStyle = p.col || '#ffd447';
+    g.fillRect(Math.round(p.x - cxi), Math.round(p.y - cyi), 2, 2);
+  }
+  g.globalAlpha = 1;
+  // 보스 발사 섬광
+  if (dodge.muzzleT > 0) {
+    const boss = PALACE_ENTITIES.find((e) => e.kind === 'boss');
+    if (boss) {
+      const mx = Math.round(boss.x - cxi), my = Math.round(boss.y - 14 - cyi);
+      g.fillStyle = '#fff3b0'; g.fillRect(mx - 3, my - 3, 7, 7);
+      g.fillStyle = '#ff6155'; g.fillRect(mx - 1, my - 1, 3, 3);
+    }
+  }
+}
+function drawBubbleIcon(g, sx, sy, kind) {
+  const pop = Math.abs(Math.sin(timeAcc * 5)) * 3;
+  const x0 = Math.round(sx - 5), y0 = Math.round(sy - 12 - pop);
+  g.fillStyle = '#1a1420';
+  g.fillRect(x0 - 1, y0 - 1, 12, 12);
+  g.fillRect(x0 + 3, y0 + 11, 4, 1);
+  g.fillRect(x0 + 4, y0 + 12, 2, 1);
+  g.fillStyle = kind === 'talk' ? '#fff7e8' : '#ffd447';
+  g.fillRect(x0, y0, 10, 10);
+  g.fillStyle = '#1a1420';
+  g.fillRect(x0 + 3, y0 + 10, 4, 1);
+  if (kind === 'talk') {
+    g.fillStyle = '#3a3448';
+    g.fillRect(x0 + 1, y0 + 4, 2, 2); g.fillRect(x0 + 4, y0 + 4, 2, 2); g.fillRect(x0 + 7, y0 + 4, 2, 2);
+  } else {
+    g.fillStyle = '#d9434a';
+    g.fillRect(x0 + 4, y0 + 2, 2, 4); g.fillRect(x0 + 4, y0 + 7, 2, 2);
+  }
+}
+function drawInteractBubbles(g, cxi, cyi, ents) {
+  const INTERACTIVE = { member: 1, object: 1, crack: 1, boss: 1, palaceObj: 1, exitcrack: 1, switch: 1, gate: 1, miniquiz: 1 };
+  for (const e of ents) {
+    if (!INTERACTIVE[e.kind]) continue;
+    if (e === currentTarget) continue;          // 현재 대상은 DOM 프롬프트가 표시됨
+    if (e.kind === 'boss' && hasItem('ex_wihum')) continue;
+    if (e.kind === 'switch') {
+      const flag = e.switchId === 'brazier' ? 'switch_brazier' : 'switch_altar';
+      if (state.flags[flag]) continue;
+    }
+    const near = Math.hypot(player.x - e.x, (player.y - 4) - (e.y - 8)) < 58;
+    if (!near) continue;
+    let topY;
+    if (e.kind === 'gate') topY = e.y - 30;
+    else if (e.spr) topY = e.y - e.spr.height;
+    else topY = e.y - 22;
+    const sx = e.x - cxi, sy = topY - cyi - 2;
+    if (sx < -10 || sx > VIEW_W + 10 || sy < -16 || sy > VIEW_H + 16) continue;
+    drawBubbleIcon(g, sx, sy, (e.kind === 'member' || e.kind === 'boss') ? 'talk' : 'excl');
+  }
+}
+function drawMiniCrown(g, cx, topY, big = false) {
+  // 에구 머리 위 '위험이의 미니 금관' (7x4 픽셀)
+  const x = Math.round(cx - 3), y = Math.round(topY - 4);
+  px(g, x - 1, y + 1, 9, 4, '#1a1420');
+  px(g, x + 1, y, 1, 2, '#F7C948'); px(g, x + 3, y - 1 + 0, 1, 2, '#F7C948'); px(g, x + 5, y, 1, 2, '#F7C948');
+  px(g, x + 1, y + 1, 5, 2, '#F7C948');
+  px(g, x + 1, y + 2, 5, 1, '#D97706');
+  px(g, x + 2, y + 3, 3, 1, '#D97706');
+  px(g, x + 3, y + 1, 1, 1, '#A855F7');
+  if (big) { px(g, x, y, 1, 1, '#F7C948'); px(g, x + 6, y, 1, 1, '#F7C948'); }
+}
+function drawFxParticles(g, cxi, cyi) {
+  // 발밑 픽셀 먼지
+  for (const p of FX.dust) {
+    g.globalAlpha = Math.max(0, Math.min(1, p.life / p.max)) * 0.85;
+    g.fillStyle = '#e9dcc0';
+    g.fillRect(Math.round(p.x - cxi), Math.round(p.y - cyi), p.size, p.size);
+  }
+  // 타격 파편 · 불똥
+  for (const p of FX.sparks) {
+    g.globalAlpha = Math.max(0, Math.min(1, p.life / p.max));
+    g.fillStyle = p.col;
+    g.fillRect(Math.round(p.x - cxi), Math.round(p.y - cyi), p.size, p.size);
+  }
+  // 보스 격파 황금 폭죽
+  for (const p of FX.fireworks) {
+    if (p.delay > 0) continue;
+    const a = Math.max(0, Math.min(1, p.life / 0.7));
+    g.globalAlpha = a;
+    g.fillStyle = p.col;
+    const fx_ = Math.round(p.x - cxi), fy_ = Math.round(p.y - cyi);
+    g.fillRect(fx_, fy_, p.size, p.size);
+    if (p.size === 2) { g.fillRect(fx_ + 1, fy_ - 1, 1, 1); g.fillRect(fx_ - 1, fy_ + 1, 1, 1); }
+  }
+  g.globalAlpha = 1;
+}
+
 function renderPlay() {
   const g = playCtx;
   g.imageSmoothingEnabled = false;
   const cxi = Math.round(camX), cyi = Math.round(camY);
-  const inPalace = world === 'palace';
-  g.fillStyle = inPalace ? '#0a030c' : '#120f20'; g.fillRect(0, 0, VIEW_W, VIEW_H);
-  g.drawImage(inPalace ? palaceMapCanvas : mapCanvas, cxi, cyi, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
-  if (inPalace) drawPalaceGroundFx(g, cxi, cyi);
+  const inDark = world === 'corridor' || world === 'palace';
+  const grid = activeGrid();
+  const ents = activeEntities();
+  g.fillStyle = inDark ? '#0a030c' : '#120f20'; g.fillRect(0, 0, VIEW_W, VIEW_H);
+  g.drawImage(world === 'corridor' ? corridorMapCanvas : (world === 'palace' ? palaceMapCanvas : mapCanvas), cxi, cyi, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
+  if (inDark) drawDarkGroundFx(g, cxi, cyi, grid, ents);
+  if (world === 'corridor') drawGate(g, cxi, cyi);
+  if (dodge.active) drawDodgeFloorFx(g, cxi, cyi);
 
   // 깊이 정렬
-  const ents = inPalace ? PALACE_ENTITIES : ENTITIES;
   const list = [];
   for (const e of ents) if (e.kind === 'member' || e.kind === 'boss' || e.spr) list.push(e);
   list.push({ isPlayer: true, y: player.y });
@@ -3598,13 +4516,16 @@ function renderPlay() {
 
   for (const d of list) {
     if (d.isPlayer) {
-      // 에구는 16x20 캔버스의 아래 2줄이 여백이라(y=17이 발끝) 다른 멤버와 같은 지면선에 닿게 2px 올려 그리고,
-      // 걷기 프레임 1에서는 몸통이 1px 통통 튀어 오른다.
+      // 피격 무적 중 점멸(깜빡임)
+      if (dodge.active && dodge.invuln > 0 && Math.floor(dodge.invuln * 14) % 2 === 0) continue;
+      // 걷기 프레임 1에서는 1px 통통 튀고, 정지 상태에서도 1px 호흡(idle bobbing)
       const hop = (player.moving && player.frame === 1) ? 1 : 0;
+      const idleBob = (!player.moving && Math.sin(timeAcc * 3.1) > 0.55) ? 1 : 0;
       const sx = Math.round(player.x - 8 - cxi), sy = Math.round(player.y - 18 - cyi);
       const fr = CHAR.player.frames[player.dir][player.frame];
       drawShadow(g, sx + 8, sy + 17);
-      g.drawImage(fr, sx, sy - hop);
+      g.drawImage(fr, sx, sy - hop - idleBob);
+      if (crownOn()) drawMiniCrown(g, sx + 8, sy - hop - idleBob + 5);
       continue;
     }
     if (d.kind === 'member') {
@@ -3612,35 +4533,76 @@ function renderPlay() {
       const fr = ch.frames[d.dir] ? ch.frames[d.dir][0] : ch.frames.down[0];
       const fx = Math.round(d.x - 8 - cxi), fy = Math.round(d.y - 20 - cyi);
       if (fx > VIEW_W || fx + 16 < 0 || fy > VIEW_H || fy + 20 < 0) continue;
+      const bob = Math.sin(timeAcc * 2.6 + d.x * 0.07) > 0.5 ? 1 : 0;
       drawShadow(g, fx + 8, fy + 19);
-      g.drawImage(fr, fx, fy);
+      g.drawImage(fr, fx, fy - bob);
       continue;
     }
     if (d.kind === 'boss') {
       const ch = CHAR.wihum;
-      const fr = ch.frames[d.dir] ? ch.frames[d.dir][0] : ch.frames.down[0];
-      const fx = Math.round(d.x - 8 - cxi), fy = Math.round(d.y - 20 - cyi);
+      const dead = hasItem('ex_wihum');
+      const attacking = dodge.active;
+      const fr = ch.frames[d.dir] ? ch.frames[d.dir][attacking ? 1 : 0] : ch.frames.down[0];
+      let kx = 0, ky = 0, flash = false;
+      if (bossHitT > 0) {
+        const k = bossHitT / 0.5;
+        kx = Math.round(Math.sin(timeAcc * 70) * 2 * k);
+        ky = Math.round(-3 * Math.sin(k * Math.PI));
+        flash = Math.floor(bossHitT * 24) % 2 === 0;
+      }
+      const bob = attacking ? Math.round(Math.sin(timeAcc * 7) * 1) - 1 : (Math.sin(timeAcc * 2.2) > 0.55 ? 1 : 0);
+      const fx = Math.round(d.x - 8 - cxi) + kx, fy = Math.round(d.y - 20 - cyi) + ky - bob;
       if (fx > VIEW_W || fx + 16 < 0 || fy > VIEW_H || fy + 20 < 0) continue;
-      drawShadow(g, fx + 8, fy + 19);
-      if (hasItem('ex_wihum')) {
-        g.globalAlpha = 0.5;
+      drawShadow(g, Math.round(d.x - 8 - cxi) + 8, Math.round(d.y - 20 - cyi) + 19);
+      if (dead) {
+        g.globalAlpha = 0.45;
         g.drawImage(fr, fx, fy);
         g.globalAlpha = 1;
       } else {
-        const aura = 0.16 + 0.10 * Math.sin(timeAcc * 4);
-        g.fillStyle = `rgba(255,70,50,${aura.toFixed(3)})`;
-        g.fillRect(fx - 2, fy - 2, 20, 22);
+        const auraA = attacking ? 0.3 + 0.16 * Math.sin(timeAcc * 9) : 0.15 + 0.09 * Math.sin(timeAcc * 4);
+        g.fillStyle = `rgba(255,60,70,${auraA.toFixed(3)})`;
+        g.fillRect(fx - 3, fy - 2, 22, 24);
+        g.fillStyle = `rgba(168,85,247,${(auraA * 0.7).toFixed(3)})`;
+        g.fillRect(fx - 1, fy - 4, 18, 3);
         g.drawImage(fr, fx, fy);
+        if (flash) { g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(fx, fy, 16, 20); }
       }
       continue;
     }
     const sx = Math.round(d.x - d.spr.width / 2 - cxi);
     const sy = Math.round(d.y - d.spr.height - cyi);
     if (sx > VIEW_W || sx + d.spr.width < 0 || sy > VIEW_H || sy + d.spr.height < 0) continue;
+    // 봉인 스위치: 꺼져 있으면 붉게 깜빡이는 봉인 광채, 켜지면 불길/빛기둥
+    if (d.kind === 'switch') {
+      const on = d.switchId === 'brazier' ? !!state.flags.switch_brazier : !!state.flags.switch_altar;
+      if (!on) {
+        const pul = 0.16 + 0.1 * Math.sin(timeAcc * 4 + d.x);
+        g.fillStyle = `rgba(255,70,60,${pul.toFixed(3)})`;
+        g.fillRect(sx - 3, sy - 3, d.spr.width + 6, d.spr.height + 6);
+      } else {
+        const pul = 0.26 + 0.12 * Math.sin(timeAcc * 8);
+        g.fillStyle = `rgba(255,190,80,${pul.toFixed(3)})`;
+        g.fillRect(sx - 3, sy - 5, d.spr.width + 6, d.spr.height + 8);
+      }
+    }
     g.drawImage(d.spr, sx, sy);
+    if (d.kind === 'switch') {
+      const on = d.switchId === 'brazier' ? !!state.flags.switch_brazier : !!state.flags.switch_altar;
+      if (on) {
+        const cx_ = Math.round(d.x - cxi), base = Math.round(d.y - 6 - cyi);
+        const f1 = Math.round(Math.sin(timeAcc * 9 + d.x) * 1.4);
+        px(g, cx_ - 2, base - 6 + f1, 4, 7, '#ff7a1e');
+        px(g, cx_ - 1, base - 10 + f1, 2, 5, '#ffd447');
+        px(g, cx_, base - 12, 1, 3, '#fff3b0');
+        if (d.switchId === 'altar') {
+          g.fillStyle = `rgba(252,181,237,${(0.3 + 0.15 * Math.sin(timeAcc * 5)).toFixed(3)})`;
+          g.fillRect(cx_ - 12, base - 34, 24, 30);
+        }
+      }
+    }
   }
 
-  if (!inPalace) {
+  if (world === 'studio') {
     // 미수집 오브젝트 반짝임
     for (const e of ENTITIES) {
       if (e.kind !== 'object') continue;
@@ -3659,6 +4621,17 @@ function renderPlay() {
         if (big) { g.fillStyle = '#ffd447'; g.fillRect(sx - 4, top + oy, 1, 1); g.fillRect(sx + 4, top + oy, 1, 1); }
       }
     }
+    // 흑요석 균열에서 솟아오르는 붉은 포탈 입자
+    drawPortalFx(g, 568, 108, cxi, cyi, '#ff7a1e', '#ff3b2e', 30, 12);
+  } else if (world === 'corridor') {
+    // 입구 귀환 포탈 입자
+    drawPortalFx(g, 288, 336, cxi, cyi, '#8a9aff', '#c9a6ef', 24, 10);
+  } else if (world === 'palace') {
+    drawPortalFx(g, 288, 336, cxi, cyi, '#8a9aff', '#c9a6ef', 24, 10);
+  }
+
+  if (inDark) drawDarkAirFx(g, cxi, cyi, ents);
+  else {
     // 공기 중 미세 먼지 (담백하게)
     for (const p of DUST) {
       const dx = (p.x + Math.sin(timeAcc * 0.5 + p.ph) * 8 + 320) % 320;
@@ -3666,9 +4639,19 @@ function renderPlay() {
       g.fillStyle = 'rgba(255,232,180,0.30)';
       g.fillRect(Math.round(dx), Math.round(dy), 1, 1);
     }
-  } else {
-    drawPalaceAirFx(g, cxi, cyi);
   }
+
+  drawFxParticles(g, cxi, cyi);
+  if (dodge.active) drawDodgeAirFx(g, cxi, cyi);
+
+  // 금빛 격파 플래시
+  if (goldFlashT > 0) {
+    g.fillStyle = `rgba(255,215,80,${(goldFlashT * 0.45).toFixed(3)})`;
+    g.fillRect(0, 0, VIEW_W, VIEW_H);
+  }
+
+  // 조사 가능한 NPC/오브젝트 머리 위 톡 튀는 ! / 말풍선 아이콘
+  if (mode === 'play' && !dlgActive && !modalOpen && !dodge.active) drawInteractBubbles(g, cxi, cyi, ents);
 }
 
 /* ---------------- 타이틀 렌더 ---------------- */
@@ -3749,8 +4732,28 @@ function updatePlay(dt) {
   timeAcc += dt;
   ugoStatusT += dt;
   if (ugoStatusT > 2.8) { ugoStatusT = 0; ugoStatusIdx = (ugoStatusIdx + 1) % UGO_STATUS.length; }
+  updateFx(dt);
 
   if (modalOpen) { currentTarget = null; updateTags(null); return; }
+
+  if (dodge.active) {
+    updateDodge(dt);
+    if (dodge.active) {
+      // 실시간 탄막 회피: 플레이어 직접 이동(방향키·WASD·십자패드) + 아레나 클램프
+      updatePlayer(dt);
+      const A = dodge.arena;
+      player.x = Math.max(A.x0, Math.min(A.x1, player.x));
+      player.y = Math.max(A.y0 + 24, Math.min(A.y1, player.y));
+      const tx = Math.max(0, Math.min(MAP_PX_W - VIEW_W, player.x - VIEW_W / 2));
+      const ty = Math.max(0, Math.min(MAP_PX_H - VIEW_H, player.y - VIEW_H / 2));
+      camX += (tx - camX) * Math.min(1, dt * 8);
+      camY += (ty - camY) * Math.min(1, dt * 8);
+      currentTarget = null;
+      updateTags(null);
+      return;
+    }
+    // 회피 종료 → 생존 시 다음 질문 대사, 하트 소진 시 입구 재도전 나레이션이 열림 (아래 대사 처리로 이어짐)
+  }
 
   if (dlgActive) {
     // 타이핑
@@ -3846,7 +4849,8 @@ function init() {
   });
   bindClick(dom.btnContinue, () => continueGame());
   bindClick(dom.btnTitleNotebook, () => openNotebook());
-  bindClick(dom.btnNotebook, () => { if (mode === 'play' && dlgActive) return; openNotebook(); });
+  bindClick(dom.btnNotebook, () => { if (mode === 'play' && (dlgActive || dodge.active)) return; openNotebook(); });
+  if (dom.btnCrown) bindClick(dom.btnCrown, () => { if (mode === 'play' && !dodge.active) toggleCrown(); });
   bindClick(dom.btnSound, () => { Sound.setEnabled(!Sound.enabled); refreshSoundBtn(); });
   bindClick(dom.btnHelp, () => openHelp());
   bindClick(dom.btnNbClose, () => closeModal());
@@ -3874,7 +4878,39 @@ function init() {
     get mode() { return mode; },
     get modal() { return modalOpen; },
     get world() { return world; },
-    get boss() { return { hp: bossHp, round: bossRound, fails: bossFails, defeated: !!state.flags.bossDefeated, hudVisible: dom.bossHud ? !dom.bossHud.hidden : false }; },
+    get boss() {
+      return {
+        hp: bossHp, round: bossRound, fails: bossFails, defeated: !!state.flags.bossDefeated,
+        hudVisible: dom.bossHud ? !dom.bossHud.hidden : false,
+        hearts: playerHearts, maxHearts: MAX_HEARTS, phase: bossPhase,
+        dodgeActive: dodge.active, invuln: dodge.invuln, dodgeT: dodge.t, dodgeDur: dodge.dur,
+        bullets: dodge.bullets.length, warnings: dodge.warnings.length, splashes: dodge.splashes.length,
+        hits: dodge.hits, hitFx: bossHitT, cutin: dom.bossCutin ? dom.bossCutin.classList.contains('show') : false
+      };
+    },
+    get crown() {
+      return {
+        unlocked: hasItem('ex_wihum'), on: crownOn(), btnHidden: dom.btnCrown ? dom.btnCrown.hidden : true,
+        btnOn: dom.btnCrown ? dom.btnCrown.classList.contains('on') : false,
+        exBtn: !!document.getElementById('btnExCrown')
+      };
+    },
+    get puzzle() {
+      return {
+        switches: { brazier: !!state.flags.switch_brazier, altar: !!state.flags.switch_altar },
+        count: corridorSwitchesOn(), gateOpen: isGateOpen(), both: !!state.flags.bothSwitches,
+        miniQuizWon: !!state.flags.miniQuizWon
+      };
+    },
+    get fx() {
+      return {
+        dust: FX.dust.length, sparks: FX.sparks.length, fireworks: FX.fireworks.length,
+        goldFlash: goldFlashT, dodgeHudVisible: dom.dodgeHud ? !dom.dodgeHud.hidden : false,
+        transition: dom.screenFade ? dom.screenFade.classList.contains('trans') : false,
+        portraitClass: dom.portraitWrap ? dom.portraitWrap.className : '',
+        heartsHtml: dom.bossHearts ? dom.bossHearts.textContent : ''
+      };
+    },
     get bgm() { return Sound.bgmInfo(); },
     get player() { return { x: player.x, y: player.y, dir: player.dir, moving: player.moving, frame: player.frame, camX: Math.round(camX), camY: Math.round(camY) }; },
     get dialogue() {
@@ -3891,6 +4927,8 @@ function init() {
     get hud() { return { members: memberMetCount(), items: itemCount(), zone: currentZone, objective: dom.idleObjective.textContent }; },
     entities() { return activeEntities().map((e) => ({ id: e.id, kind: e.kind, x: e.x, y: e.y, ia: e.ia })); },
     teleport(x, y, dir) { player.x = x; player.y = y; if (dir) player.dir = dir; snapCamera(); },
+    setHearts(n) { playerHearts = Math.max(0, Math.min(MAX_HEARTS, Math.round(n))); updateHeartsHud(); },
+    toggleCrown() { return toggleCrown(); },
     isSolidTile(tx, ty) { return isSolidTile(tx, ty); },
     clickTitleContinue() { return !dom.btnContinue.hidden; }
   };
@@ -3920,7 +4958,7 @@ function renderDebugSheet() {
   g.imageSmoothingEnabled = false;
   const scale = 3;
   let y = 8;
-  for (const id of ['player', 'ugo', 'hayate', 'spoon', 'palchil', 'hayan']) {
+  for (const id of ['player', 'ugo', 'hayate', 'spoon', 'palchil', 'hayan', 'wihum']) {
     let x = 8;
     for (const dir of ['down', 'up', 'right', 'left']) {
       for (const f of [0, 1]) {
@@ -3932,7 +4970,7 @@ function renderDebugSheet() {
   }
   // 대화 초상화
   let px0 = 8;
-  for (const id of ['player', 'ugo', 'hayate', 'spoon', 'palchil', 'hayan']) {
+  for (const id of ['player', 'ugo', 'hayate', 'spoon', 'palchil', 'hayan', 'wihum']) {
     g.drawImage(PORTRAIT[id], px0, y, 16 * scale, 16 * scale);
     px0 += 16 * scale + 6;
   }

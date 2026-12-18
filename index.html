@@ -23,6 +23,7 @@
         <span class="chip" id="chipMembers" title="만난 멤버"><span class="chip-label">멤버 </span><b>0</b>/5</span>
         <span class="chip" id="chipItems" title="모은 추억"><span class="chip-label">추억 </span><b>0</b>/10</span>
       </div>
+      <button class="hud-btn icon crown-btn" id="btnCrown" type="button" title="위험이의 미니 금관 쓰기" aria-label="위험이의 미니 금관 코스튬" aria-pressed="false" hidden>👑</button>
       <button class="hud-btn" id="btnNotebook" type="button" title="추억 수첩 (Tab)">수첩</button>
       <button class="hud-btn icon" id="btnSound" type="button" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">♪</button>
       <button class="hud-btn icon" id="btnHelp" type="button" title="조작 안내" aria-label="조작 안내">?</button>
@@ -56,11 +57,26 @@
           <canvas id="game" width="320" height="180" aria-label="에라이 추억 보관실 맵"></canvas>
           <div id="bossHud" hidden aria-label="최종보스 상태">
             <div class="boss-hud-top">
-              <span class="boss-hud-name">🔥 [최종보스] 금기의 전 멤버 · 위험이</span>
+              <span class="boss-hud-name">👑 [최종보스] 금단의 어전 주인 · 위험이</span>
+              <span class="boss-hud-phase" id="bossPhase"></span>
               <span class="boss-hud-hp"><b id="bossHpNum">100</b>%</span>
             </div>
             <div class="boss-hp-track"><div id="bossHpFill" class="boss-hp-fill"></div></div>
+            <div class="boss-hud-hearts" id="bossHearts" aria-label="에구 하트 HP"></div>
           </div>
+          <div id="dodgeHud" hidden aria-hidden="true">
+            <span class="dodge-title">⚠ 용암 탄막 회피!</span>
+            <div class="dodge-track"><div id="dodgeFill" class="dodge-fill"></div></div>
+            <span class="dodge-time" id="dodgeTime">4.5초</span>
+          </div>
+          <div id="bossCutin" aria-hidden="true">
+            <div class="cutin-band">
+              <span class="cutin-kicker">🔥 최종보스 등장</span>
+              <strong class="cutin-name">위험이</strong>
+              <span class="cutin-title">금단의 어전 주인 · 아하~? 염병하네</span>
+            </div>
+          </div>
+          <div id="screenFade" aria-hidden="true"></div>
           <div id="lavaFlash" hidden aria-hidden="true"></div>
           <div id="tags" aria-hidden="true"></div>
           <div id="zoneBanner" aria-hidden="true"></div>
@@ -159,8 +175,9 @@
         <li><b>선택지</b><span>마우스·터치로 고르기 · 숫자키 1~3</span></li>
         <li><b>닫기</b><span>Esc</span></li>
       </ul>
-      <p class="help-tip">스튜디오에는 멤버 5명과 추억 오브젝트 5곳이 있어요. 멤버 모두에게 말을 걸면 편집실(오른쪽 아래)의 마지막 모니터가 열립니다.</p>
-      <p class="help-tip">소문으로는 토론실(오른쪽 위) 벽 어딘가에 붉은 흑요석 균열이 숨어 있다고 해요… 조사해 보면 금단의 궁궐이 열린다는군요.</p>
+      <p class="help-tip">스튜디오에는 멤버 5명과 추억 오브젝트 5곳이 있어요. 멤버 모두에게 말을 걸면 편집실(오른쪽 아래)의 마지막 모니터가 열립니다. 거실의 ‘쫀심토론 미니 챌린지’ 단상에서 가벼운 퀴즈도 즐길 수 있어요.</p>
+      <p class="help-tip">소문으로는 토론실(오른쪽 위) 벽 어딘가에 붉은 흑요석 균열이 숨어 있다고 해요… 조사하면 금단의 궁궐 [용암 회랑 → 위험의 어전]이 열립니다. 회랑의 봉인 스위치 2개를 작동시켜 어전 대문을 열고, 어전에서는 퀴즈 반격과 실시간 용암 탄막 회피(방향키·WASD·십자패드)로 위험이에게 도전하세요!</p>
+      <p class="help-tip">위험이를 격파하면 ‘위험이의 미니 금관’ 코스튬이 해금됩니다. 상단 👑 버튼이나 수첩 EX 카드에서 씌우고 벗길 수 있어요.</p>
       <p class="help-tip">진행 상황은 이 브라우저에 자동 저장돼요.</p>
     </div>
     <div class="help-actions">
